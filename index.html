@@ -3,16 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>JakAceh: Kenali Aceh Baru Jelajahi</title>
+    <title>JakAceh: Kenali Aceh, Baru Jelajahi</title>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Google Fonts: Playfair Display (Display/Headings) + Lato (Body/UI) + Script Fallbacks -->
+    <!-- Google Fonts: Playfair Display + Lato + Multibahasa -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+JP:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+JP:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700&display=swap"
       rel="stylesheet"
     />
 
@@ -27,7 +27,6 @@
       crossorigin=""
     ></script>
 
-    <!-- Konfigurasi Tema & Token Desain Tailwind -->
     <script>
       tailwind.config = {
         theme: {
@@ -39,7 +38,6 @@
                 '"Noto Sans SC"',
                 '"Noto Sans JP"',
                 '"Noto Sans KR"',
-                '"Noto Sans Devanagari"',
                 "system-ui",
                 "-apple-system",
                 "sans-serif",
@@ -50,7 +48,6 @@
                 '"Noto Sans SC"',
                 '"Noto Sans JP"',
                 '"Noto Sans KR"',
-                '"Noto Sans Devanagari"',
                 "Georgia",
                 "serif",
               ],
@@ -85,7 +82,6 @@
       };
     </script>
 
-    <!-- Gaya Kustom, Mode Gelap, Navbar Mengambang & Peta -->
     <style>
       html,
       body {
@@ -94,14 +90,8 @@
         background-color: #faf6f0;
         color: #1f1614;
         font-family:
-          "Lato",
-          "Noto Sans Arabic",
-          "Noto Sans SC",
-          "Noto Sans JP",
-          "Noto Sans KR",
-          "Noto Sans Devanagari",
-          system-ui,
-          sans-serif;
+          "Lato", "Noto Sans Arabic", "Noto Sans SC", "Noto Sans JP",
+          "Noto Sans KR", system-ui, sans-serif;
         top: 0 !important;
         transition:
           background-color 0.25s ease,
@@ -114,14 +104,8 @@
       h4,
       .font-display {
         font-family:
-          "Playfair Display",
-          "Noto Sans Arabic",
-          "Noto Sans SC",
-          "Noto Sans JP",
-          "Noto Sans KR",
-          "Noto Sans Devanagari",
-          Georgia,
-          serif;
+          "Playfair Display", "Noto Sans Arabic", "Noto Sans SC",
+          "Noto Sans JP", "Noto Sans KR", Georgia, serif;
       }
 
       .aceh-ornament-bg {
@@ -134,17 +118,20 @@
           18px 18px;
       }
 
-      /* Safe top spacing for Hero below fixed pill navbar */
       #beranda {
-        padding-top: 8.25rem;
+        padding-top: 5.75rem;
       }
       @media (min-width: 640px) {
         #beranda {
-          padding-top: 9.25rem;
+          padding-top: 6.75rem;
+        }
+      }
+      @media (min-width: 1024px) {
+        #beranda {
+          padding-top: 7.5rem;
         }
       }
 
-      /* Prevent Google Translate <font> tags from overriding button & hero contrast */
       #beranda font,
       #beranda font *,
       .pill-navbar font,
@@ -165,7 +152,6 @@
         color: #f5efea !important;
       }
 
-      /* Google Translate banner cleanup */
       iframe.skiptranslate,
       .goog-te-banner-frame,
       #goog-gt-tt,
@@ -177,7 +163,7 @@
         box-shadow: none !important;
       }
 
-      /* Dark Mode Styling */
+      /* Dark Mode */
       body.dark-mode {
         background-color: #120d0c;
         color: #f5efea;
@@ -193,7 +179,7 @@
         color: #f5efea;
       }
       body.dark-mode .pill-navbar.navbar-scrolled {
-        background: rgba(24, 15, 14, 0.9);
+        background: rgba(24, 15, 14, 0.92);
       }
       body.dark-mode .bg-white,
       body.dark-mode .bg-white\/90,
@@ -302,7 +288,7 @@
         filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.9);
       }
 
-      /* Leaflet + Tailwind safety */
+      /* Leaflet safety */
       .leaflet-container img,
       .leaflet-container .leaflet-tile {
         max-width: none !important;
@@ -347,10 +333,244 @@
         );
       }
 
-      /* Floating Pill Navbar Wrapper & Layout */
+      /* Splash Screen */
+      #jakSplashScreen {
+        position: fixed;
+        inset: 0;
+        z-index: 2000;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+        overflow: hidden;
+        background-color: #120d0c;
+        color: #ffffff;
+        transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      #jakSplashScreen.splash-hide {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .splash-seamless-photo {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center center;
+        transform: scale(1.04);
+        transition: transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      #jakSplashScreen.splash-settled .splash-seamless-photo {
+        transform: scale(1);
+      }
+      .splash-seamless-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to bottom,
+          rgba(24, 6, 7, 0.52) 0%,
+          rgba(90, 8, 11, 0.38) 50%,
+          rgba(24, 6, 7, 0.68) 100%
+        );
+        transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      #jakSplashScreen.splash-hide .splash-seamless-scrim {
+        opacity: 0;
+      }
+      .splash-morph-phrase {
+        display: inline-block;
+        opacity: 0;
+        filter: blur(8px);
+        transform: translateY(8px) scale(0.985);
+        transition:
+          opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+          filter 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .splash-morph-phrase.is-visible {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0) scale(1);
+      }
+      .splash-morph-phrase.is-leaving {
+        opacity: 0;
+        filter: blur(6px);
+        transform: translateY(-6px) scale(0.99);
+      }
+      .splash-progress-fill {
+        width: 0%;
+        height: 100%;
+        border-radius: 9999px;
+        background: linear-gradient(90deg, #c8922a, #f3d58d, #ffffff);
+        transition: width 1.3s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      /* Hero Entrance */
+      .hero-stagger-item {
+        opacity: 0;
+        transform: translateY(24px) scale(0.95);
+        filter: blur(4px);
+        transition:
+          opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+          filter 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.9s cubic-bezier(0.34, 1.5, 0.64, 1);
+      }
+      .hero-stagger-item.hero-item-in {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+      .hero-bubble-pop {
+        opacity: 0;
+        transform: translateY(20px) scale(0.9);
+        transition:
+          opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.95s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .hero-bubble-pop.hero-item-in {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+
+      /* =====================================================================
+         1. MENU SERAGAM + HOVER MERAH + PENANDA AKTIF MEMBAL
+         ===================================================================== */
+      .pill-navbar nav a.nav-item-uniform {
+        color: #1f1614;
+        font-weight: 700;
+        padding: 4px 2px;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+
+      @keyframes navBubbleActive {
+        0% {
+          transform: scale(0.92);
+        }
+        60% {
+          transform: scale(1.08);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      .pill-navbar nav a.nav-item-uniform.is-active,
+      .pill-navbar nav a.nav-item-uniform.is-active:hover {
+        color: #dc2626;
+        font-weight: 900;
+        animation: navBubbleActive 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      body.dark-mode .pill-navbar nav a.nav-item-uniform.is-active,
+      body.dark-mode .pill-navbar nav a.nav-item-uniform.is-active:hover {
+        color: #f87171;
+        font-weight: 900;
+      }
+
+      #mobileMenu a.mobile-item-uniform.is-active {
+        color: #dc2626;
+        font-weight: 900;
+        border-color: #dc2626;
+        animation: navBubbleActive 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      body.dark-mode #mobileMenu a.mobile-item-uniform.is-active {
+        color: #f87171;
+        border-color: #f87171;
+      }
+
+      .pill-navbar nav a.nav-item-uniform:hover {
+        color: #dc2626;
+      }
+      body.dark-mode .pill-navbar nav a.nav-item-uniform {
+        color: #f5efea;
+      }
+      body.dark-mode .pill-navbar nav a.nav-item-uniform:hover {
+        color: #f87171;
+      }
+
+      #mobileMenu a.mobile-item-uniform {
+        color: #1f1614;
+        background-color: #faf6f0;
+        border: 1px solid rgba(200, 146, 42, 0.28);
+        transition:
+          color 0.2s ease,
+          background-color 0.2s ease;
+      }
+      #mobileMenu a.mobile-item-uniform:hover {
+        color: #dc2626;
+      }
+      body.dark-mode #mobileMenu a.mobile-item-uniform {
+        color: #f5efea;
+        background-color: #251918;
+      }
+      body.dark-mode #mobileMenu a.mobile-item-uniform:hover {
+        color: #f87171;
+      }
+
+      /* =====================================================================
+         2. ANIMASI GELEMBUNG SAAT PERPINDAHAN TAMPILAN
+         ===================================================================== */
+      @keyframes bubbleSwapIn {
+        0% {
+          opacity: 0;
+          transform: scale(0.93) translateY(18px);
+          filter: blur(4px);
+        }
+        58% {
+          opacity: 1;
+          transform: scale(1.018) translateY(-3px);
+          filter: blur(0);
+        }
+        80% {
+          transform: scale(0.994) translateY(1px);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+          filter: blur(0);
+        }
+      }
+
+      .view-bubble-swap {
+        animation: bubbleSwapIn 0.62s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        will-change: transform, opacity, filter;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #jakSplashScreen,
+        .splash-seamless-photo,
+        .splash-seamless-scrim,
+        .splash-morph-phrase,
+        .splash-progress-fill,
+        .hero-stagger-item,
+        .hero-bubble-pop,
+        .view-bubble-swap {
+          transition: none !important;
+          animation: none !important;
+          filter: none !important;
+          transform: none !important;
+        }
+        .splash-morph-phrase,
+        .hero-stagger-item,
+        .hero-bubble-pop {
+          opacity: 1 !important;
+        }
+        .splash-progress-fill {
+          width: 100% !important;
+        }
+      }
+
+      /* Floating Pill Navbar */
       .fixed-navbar-wrapper {
         position: fixed;
-        top: 10px;
+        top: 8px;
         left: 0;
         right: 0;
         z-index: 1200;
@@ -360,9 +580,9 @@
       }
       @media (min-width: 640px) {
         .fixed-navbar-wrapper {
-          top: 14px;
-          padding-left: 1.5rem;
-          padding-right: 1.5rem;
+          top: 12px;
+          padding-left: 1.25rem;
+          padding-right: 1.25rem;
         }
       }
 
@@ -376,7 +596,7 @@
         transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
       }
       .pill-navbar.navbar-scrolled {
-        background: rgba(255, 255, 255, 0.88);
+        background: rgba(255, 255, 255, 0.89);
         backdrop-filter: blur(18px) saturate(165%);
         -webkit-backdrop-filter: blur(18px) saturate(165%);
         border: 1px solid rgba(200, 146, 42, 0.6);
@@ -481,6 +701,76 @@
   <body
     class="antialiased selection:bg-aceh-maroon selection:text-white relative aceh-ornament-bg"
   >
+    <!-- Splash Screen -->
+    <div
+      id="jakSplashScreen"
+      role="status"
+      aria-live="polite"
+      aria-label="Memuat JakAceh"
+      translate="no"
+    >
+      <img
+        src="pembuka.webp"
+        onerror="
+          this.onerror = null;
+          this.src =
+            'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=85';
+        "
+        alt=""
+        aria-hidden="true"
+        class="splash-seamless-photo"
+      />
+      <div class="splash-seamless-scrim" aria-hidden="true"></div>
+
+      <div
+        class="relative z-10 max-w-xl w-full text-center flex flex-col items-center px-2"
+      >
+        <div
+          id="splashLogoWrap"
+          class="splash-morph-phrase mb-4 flex items-center justify-center"
+        >
+          <img
+            id="splashLogoImg"
+            src="Logo_JakAceh_hp.png"
+            data-fallbacks='["logo-jakaceh.png","Logo JakAceh dengan Rencong dan Hiasan Aceh.png","logo.png"]'
+            onerror="handleLogoFallback(this, 'splashLogoFallback')"
+            alt="Logo Resmi JakAceh"
+            class="h-16 sm:h-20 w-auto object-contain drop-shadow-[0_4px_18px_rgba(0,0,0,0.65)]"
+          />
+          <span
+            id="splashLogoFallback"
+            class="hidden font-display font-bold text-3xl text-white drop-shadow-[0_4px_16px_rgba(0,0,0,0.65)]"
+            >Jak<span class="text-aceh-goldBright">Aceh</span></span
+          >
+        </div>
+
+        <div
+          class="min-h-[4.25rem] sm:min-h-[5rem] flex items-center justify-center mb-5"
+        >
+          <p
+            id="splashMorphText"
+            class="splash-morph-phrase font-display font-bold text-2xl sm:text-4xl tracking-tight text-white hero-text-shadow leading-snug"
+          >
+            Saleum Teuka di Aceh
+          </p>
+        </div>
+
+        <div
+          class="w-44 sm:w-52 h-1 rounded-full bg-white/20 overflow-hidden mb-4"
+        >
+          <div id="splashProgressBar" class="splash-progress-fill"></div>
+        </div>
+
+        <button
+          type="button"
+          onclick="dismissSplashScreen(true)"
+          class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-100/80 hover:text-white transition cursor-pointer"
+        >
+          Lewati
+        </button>
+      </div>
+    </div>
+
     <!-- Pustaka Ikon SVG -->
     <svg class="hidden" aria-hidden="true">
       <symbol
@@ -780,12 +1070,16 @@
         class="pill-navbar pointer-events-auto w-full max-w-7xl mx-auto rounded-full px-2.5 sm:px-5 lg:px-7"
       >
         <div
-          class="flex items-center justify-between min-h-14 sm:min-h-[68px] py-1.5 gap-1.5 sm:gap-3"
+          class="flex items-center justify-between min-h-12 sm:min-h-14 lg:min-h-[64px] py-1 gap-1.5 sm:gap-3"
         >
           <!-- Logo Brand -->
           <a
             href="#beranda"
-            onclick="exitAdminViewIfOpen()"
+            onclick="
+              exitAdminViewIfOpen();
+              navigateToView('beranda');
+              return false;
+            "
             translate="no"
             class="flex items-center gap-1.5 sm:gap-2 group py-1 shrink-0 min-w-0"
             aria-label="JakAceh Beranda"
@@ -796,7 +1090,7 @@
               data-fallbacks='["logo-jakaceh.png","logo_jakaceh.png","logo.png","logo.jpg","logo.webp","Logo_JakAceh_hp.png"]'
               onerror="handleLogoFallback(this, 'navLogoSvgFallback')"
               alt="Logo Resmi JakAceh"
-              class="h-8 sm:h-10 md:h-11 w-auto object-contain logo-maroon-blend group-hover:scale-[1.03] transition-transform duration-300"
+              class="h-7 sm:h-9 lg:h-10 w-auto object-contain logo-maroon-blend group-hover:scale-[1.03] transition-transform duration-300"
             />
             <div id="navLogoSvgFallback" class="hidden items-center gap-1.5">
               <div
@@ -813,44 +1107,69 @@
             </div>
           </a>
 
-          <!-- Navigasi Desktop -->
+          <!-- Navigasi Desktop (Seragam & Penanda Aktif Merah) -->
           <nav
-            class="hidden lg:flex items-center gap-5 text-[13px] font-bold text-aceh-ink"
+            aria-label="Navigasi Utama"
+            class="hidden lg:flex items-center gap-5 xl:gap-6 text-[13px] text-aceh-ink"
           >
             <a
               href="#beranda"
-              onclick="exitAdminViewIfOpen()"
-              class="hover:text-aceh-maroon transition-colors whitespace-nowrap"
+              onclick="
+                exitAdminViewIfOpen();
+                navigateToView('beranda');
+                return false;
+              "
+              class="nav-item-uniform is-active whitespace-nowrap"
               >Beranda</a
             >
             <a
               href="#kenali-aceh"
-              onclick="exitAdminViewIfOpen()"
-              class="hover:text-aceh-maroon transition-colors whitespace-nowrap"
+              onclick="
+                exitAdminViewIfOpen();
+                navigateToView('kenali-aceh');
+                return false;
+              "
+              class="nav-item-uniform whitespace-nowrap"
               >Kenali Aceh</a
             >
             <a
               href="#panduan-adab"
-              onclick="exitAdminViewIfOpen()"
-              class="hover:text-aceh-maroon transition-colors whitespace-nowrap"
+              onclick="
+                exitAdminViewIfOpen();
+                navigateToView('panduan-adab');
+                return false;
+              "
+              class="nav-item-uniform whitespace-nowrap"
               >Panduan Adab</a
             >
             <a
               href="#jelajah-peta"
-              onclick="exitAdminViewIfOpen()"
-              class="hover:text-aceh-maroon transition-colors whitespace-nowrap"
+              onclick="
+                exitAdminViewIfOpen();
+                navigateToView('jelajah-peta');
+                return false;
+              "
+              class="nav-item-uniform whitespace-nowrap"
               >Jelajah Peta</a
             >
             <a
               href="#cerita-warga"
-              onclick="exitAdminViewIfOpen()"
-              class="hover:text-aceh-maroon transition-colors whitespace-nowrap"
+              onclick="
+                exitAdminViewIfOpen();
+                navigateToView('cerita-warga');
+                return false;
+              "
+              class="nav-item-uniform whitespace-nowrap"
               >Cerita Warga</a
             >
             <a
               href="#pemandu-ai"
-              onclick="exitAdminViewIfOpen()"
-              class="hover:text-aceh-maroon transition-colors whitespace-nowrap"
+              onclick="
+                exitAdminViewIfOpen();
+                navigateToView('pemandu-ai');
+                return false;
+              "
+              class="nav-item-uniform whitespace-nowrap"
               >Pemandu &amp; AI</a
             >
           </nav>
@@ -863,7 +1182,7 @@
               onclick="toggleQuickSearchBar()"
               aria-label="Pencarian Kabupaten & Wisata"
               title="Cari Kabupaten & Wisata"
-              class="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-white hover:bg-aceh-maroonSoft text-aceh-ink hover:text-aceh-maroon border border-aceh-gold/40 flex items-center justify-center transition shrink-0"
+              class="w-7 h-7 sm:w-8 sm:h-8 lg:w-9 lg:h-9 rounded-full bg-white hover:bg-aceh-maroonSoft text-aceh-ink hover:text-aceh-maroon border border-aceh-gold/40 flex items-center justify-center transition shrink-0 cursor-pointer"
             >
               <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4">
                 <use href="#ico-search" />
@@ -876,7 +1195,7 @@
               onclick="toggleDarkMode()"
               aria-label="Mode Gelap"
               title="Mode Gelap / Terang"
-              class="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-white hover:bg-aceh-maroonSoft text-aceh-ink hover:text-aceh-maroon border border-aceh-gold/40 flex items-center justify-center transition shrink-0"
+              class="w-7 h-7 sm:w-8 sm:h-8 lg:w-9 lg:h-9 rounded-full bg-white hover:bg-aceh-maroonSoft text-aceh-ink hover:text-aceh-maroon border border-aceh-gold/40 flex items-center justify-center transition shrink-0 cursor-pointer"
             >
               <svg id="darkModeIcon" class="w-3.5 h-3.5 sm:w-4 sm:h-4">
                 <use href="#ico-moon" />
@@ -890,9 +1209,11 @@
                 type="button"
                 onclick="toggleLangMenu()"
                 aria-label="Pilih Bahasa"
-                class="flex items-center gap-1 bg-white hover:bg-aceh-ivory text-aceh-ink border border-aceh-gold/45 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-bold shadow-sm transition whitespace-nowrap"
+                class="flex items-center gap-1 bg-white hover:bg-aceh-ivory text-aceh-ink border border-aceh-gold/45 px-2 sm:px-2.5 lg:px-3 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-bold shadow-sm transition whitespace-nowrap cursor-pointer"
               >
-                <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-aceh-maroon shrink-0">
+                <svg
+                  class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-aceh-maroon shrink-0"
+                >
                   <use href="#ico-globe" />
                 </svg>
                 <span id="currentLangLabel" translate="no">ID</span>
@@ -913,7 +1234,6 @@
               </div>
             </div>
 
-            <!-- Status Belum Masuk -->
             <div
               id="navAuthLoggedOut"
               class="hidden sm:flex items-center gap-2 shrink-0"
@@ -921,13 +1241,12 @@
               <button
                 type="button"
                 onclick="openLoginModal()"
-                class="bg-aceh-maroon hover:bg-aceh-maroonDark text-white text-xs font-bold px-3.5 py-2 rounded-full shadow-sm border border-aceh-gold/50 transition whitespace-nowrap"
+                class="bg-aceh-maroon hover:bg-aceh-maroonDark text-white text-xs font-bold px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full shadow-sm border border-aceh-gold/50 transition whitespace-nowrap cursor-pointer"
               >
                 Masuk
               </button>
             </div>
 
-            <!-- Status Sudah Masuk -->
             <div
               id="navAuthLoggedIn"
               class="hidden items-center gap-1.5 sm:gap-2 shrink-0"
@@ -936,7 +1255,7 @@
                 id="navAdminPanelBtn"
                 type="button"
                 onclick="toggleAdminDashboard()"
-                class="hidden sm:hidden md:inline-flex bg-aceh-gold hover:bg-amber-400 text-aceh-ink text-xs font-bold px-3 py-1.5 rounded-full shadow-sm transition items-center gap-1 whitespace-nowrap"
+                class="hidden md:inline-flex bg-aceh-gold hover:bg-amber-400 text-aceh-ink text-xs font-bold px-3 py-1.5 rounded-full shadow-sm transition items-center gap-1 whitespace-nowrap cursor-pointer"
               >
                 <svg class="w-3.5 h-3.5"><use href="#ico-shield" /></svg>
                 <span>Admin</span>
@@ -954,20 +1273,17 @@
               <button
                 type="button"
                 onclick="logoutUser()"
-                class="hidden sm:inline-flex bg-red-50 hover:bg-red-100 text-aceh-maroon border border-red-200 text-xs font-bold px-3 py-1.5 rounded-full transition whitespace-nowrap"
+                class="hidden sm:inline-flex bg-red-50 hover:bg-red-100 text-aceh-maroon border border-red-200 text-xs font-bold px-3 py-1.5 rounded-full transition whitespace-nowrap cursor-pointer"
               >
                 Keluar
               </button>
             </div>
 
-            <!-- Tombol Menu Mobile -->
             <button
               type="button"
-              onclick="
-                document.getElementById('mobileMenu').classList.toggle('hidden')
-              "
+              onclick="toggleMobileMenu()"
               aria-label="Menu"
-              class="lg:hidden w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-aceh-maroon text-white flex items-center justify-center shrink-0 border border-aceh-gold/40"
+              class="lg:hidden w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-aceh-maroon text-white flex items-center justify-center shrink-0 border border-aceh-gold/40 cursor-pointer"
             >
               <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4">
                 <use href="#ico-menu" />
@@ -993,7 +1309,7 @@
               id="heroKabupaten"
               class="w-full bg-aceh-ivory border border-aceh-gold/35 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-aceh-ink focus:outline-none"
             >
-              <option value="Semua">Semua 23 Kabupaten/Kota di Aceh</option>
+              <option value="Semua">Semua Kabupaten/Kota di Aceh</option>
               <option value="Banda Aceh">Kota Banda Aceh</option>
               <option value="Sabang">Kota Sabang (Pulau Weh)</option>
               <option value="Aceh Besar">Kab. Aceh Besar</option>
@@ -1027,13 +1343,13 @@
             <label
               for="heroKategori"
               class="block text-[10px] font-bold uppercase tracking-wider text-aceh-bronze mb-1"
-              >Opsi Pilar Wisata</label
+              >Opsi Wisata</label
             >
             <select
               id="heroKategori"
               class="w-full bg-aceh-ivory border border-aceh-gold/35 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-aceh-ink focus:outline-none"
             >
-              <option value="Semua">Semua 5 Pilar Wisata</option>
+              <option value="Semua">Semua Wisata</option>
               <option value="Wisata Religi">Wisata Religi</option>
               <option value="Wisata Kuliner">Wisata Kuliner</option>
               <option value="Wisata Alam">Wisata Alam</option>
@@ -1047,7 +1363,7 @@
             <button
               type="button"
               onclick="executeHeroSearch()"
-              class="w-full bg-gradient-to-r from-aceh-maroon to-aceh-maroonDark hover:brightness-110 text-white font-display font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl shadow-md transition flex items-center justify-center gap-2 border border-aceh-gold/50"
+              class="w-full bg-gradient-to-r from-aceh-maroon to-aceh-maroonDark hover:brightness-110 text-white font-display font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl shadow-md transition flex items-center justify-center gap-2 border border-aceh-gold/50 cursor-pointer"
             >
               <svg class="w-4 h-4"><use href="#ico-search" /></svg>
               <span>Jelajahi Aceh</span>
@@ -1056,46 +1372,76 @@
         </div>
       </div>
 
-      <!-- Drawer Navigasi Mobile -->
+      <!-- Drawer Navigasi HP & Tablet -->
       <div
         id="mobileMenu"
-        class="hidden lg:hidden pointer-events-auto max-w-7xl mx-auto mt-2.5 bg-white/95 backdrop-blur-xl rounded-3xl border border-aceh-gold/40 px-5 py-4 space-y-2 shadow-float max-h-[82vh] overflow-y-auto"
+        class="hidden lg:hidden pointer-events-auto max-w-7xl mx-auto mt-2.5 bg-white/95 backdrop-blur-xl rounded-3xl border border-aceh-gold/40 px-4 sm:px-6 py-4 space-y-3 shadow-float max-h-[82vh] overflow-y-auto"
       >
-        <div class="grid grid-cols-2 gap-1.5 pb-2">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 pb-2">
           <a
             href="#beranda"
-            class="px-3 py-2 rounded-xl bg-aceh-ivory text-xs font-bold text-aceh-ink hover:text-aceh-maroon"
-            onclick="exitAdminViewIfOpen(); closeMobileMenu();"
+            class="mobile-item-uniform is-active px-3 py-2.5 rounded-xl text-xs font-bold"
+            onclick="
+              exitAdminViewIfOpen();
+              navigateToView('beranda');
+              closeMobileMenu();
+              return false;
+            "
             >Beranda</a
           >
           <a
             href="#kenali-aceh"
-            class="px-3 py-2 rounded-xl bg-aceh-ivory text-xs font-bold text-aceh-ink hover:text-aceh-maroon"
-            onclick="exitAdminViewIfOpen(); closeMobileMenu();"
+            class="mobile-item-uniform px-3 py-2.5 rounded-xl text-xs font-bold"
+            onclick="
+              exitAdminViewIfOpen();
+              navigateToView('kenali-aceh');
+              closeMobileMenu();
+              return false;
+            "
             >Kenali Aceh</a
           >
           <a
             href="#panduan-adab"
-            class="px-3 py-2 rounded-xl bg-aceh-ivory text-xs font-bold text-aceh-ink hover:text-aceh-maroon"
-            onclick="exitAdminViewIfOpen(); closeMobileMenu();"
+            class="mobile-item-uniform px-3 py-2.5 rounded-xl text-xs font-bold"
+            onclick="
+              exitAdminViewIfOpen();
+              navigateToView('panduan-adab');
+              closeMobileMenu();
+              return false;
+            "
             >Panduan Adab</a
           >
           <a
             href="#jelajah-peta"
-            class="px-3 py-2 rounded-xl bg-aceh-ivory text-xs font-bold text-aceh-ink hover:text-aceh-maroon"
-            onclick="exitAdminViewIfOpen(); closeMobileMenu();"
+            class="mobile-item-uniform px-3 py-2.5 rounded-xl text-xs font-bold"
+            onclick="
+              exitAdminViewIfOpen();
+              navigateToView('jelajah-peta');
+              closeMobileMenu();
+              return false;
+            "
             >Jelajah Peta</a
           >
           <a
             href="#cerita-warga"
-            class="px-3 py-2 rounded-xl bg-aceh-ivory text-xs font-bold text-aceh-ink hover:text-aceh-maroon"
-            onclick="exitAdminViewIfOpen(); closeMobileMenu();"
+            class="mobile-item-uniform px-3 py-2.5 rounded-xl text-xs font-bold"
+            onclick="
+              exitAdminViewIfOpen();
+              navigateToView('cerita-warga');
+              closeMobileMenu();
+              return false;
+            "
             >Cerita Warga</a
           >
           <a
             href="#pemandu-ai"
-            class="px-3 py-2 rounded-xl bg-aceh-ivory text-xs font-bold text-aceh-ink hover:text-aceh-maroon"
-            onclick="exitAdminViewIfOpen(); closeMobileMenu();"
+            class="mobile-item-uniform px-3 py-2.5 rounded-xl text-xs font-bold"
+            onclick="
+              exitAdminViewIfOpen();
+              navigateToView('pemandu-ai');
+              closeMobileMenu();
+              return false;
+            "
             >Pemandu &amp; AI</a
           >
         </div>
@@ -1103,8 +1449,11 @@
         <div class="pt-2 border-t border-stone-200 grid grid-cols-2 gap-2">
           <button
             type="button"
-            onclick="closeMobileMenu(); toggleDarkMode();"
-            class="bg-aceh-ivory text-aceh-ink border border-aceh-gold/40 text-xs font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5"
+            onclick="
+              closeMobileMenu();
+              toggleDarkMode();
+            "
+            class="bg-aceh-ivory text-aceh-ink border border-aceh-gold/40 text-xs font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <svg class="w-3.5 h-3.5"><use href="#ico-moon" /></svg>
             <span>Mode Gelap</span>
@@ -1112,16 +1461,22 @@
           <button
             id="mobileLoginBtn"
             type="button"
-            onclick="closeMobileMenu(); openLoginModal();"
-            class="bg-aceh-maroon text-white text-xs font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5"
+            onclick="
+              closeMobileMenu();
+              openLoginModal();
+            "
+            class="bg-aceh-maroon text-white text-xs font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <span>Masuk</span>
           </button>
           <button
             id="mobileAdminBtn"
             type="button"
-            onclick="closeMobileMenu(); toggleAdminDashboard();"
-            class="hidden bg-aceh-gold text-aceh-ink text-xs font-bold py-2.5 px-3 rounded-xl items-center justify-center gap-1.5"
+            onclick="
+              closeMobileMenu();
+              toggleAdminDashboard();
+            "
+            class="hidden bg-aceh-gold text-aceh-ink text-xs font-bold py-2.5 px-3 rounded-xl items-center justify-center gap-1.5 cursor-pointer"
           >
             <svg class="w-3.5 h-3.5"><use href="#ico-shield" /></svg>
             <span>Panel Admin</span>
@@ -1129,8 +1484,11 @@
           <button
             id="mobileLogoutBtn"
             type="button"
-            onclick="closeMobileMenu(); logoutUser();"
-            class="hidden bg-red-50 text-aceh-maroon border border-red-200 text-xs font-bold py-2.5 px-3 rounded-xl items-center justify-center gap-1.5"
+            onclick="
+              closeMobileMenu();
+              logoutUser();
+            "
+            class="hidden bg-red-50 text-aceh-maroon border border-red-200 text-xs font-bold py-2.5 px-3 rounded-xl items-center justify-center gap-1.5 cursor-pointer"
           >
             <span>Keluar</span>
           </button>
@@ -1140,7 +1498,10 @@
           <p class="text-[11px] font-bold uppercase text-aceh-muted mb-2">
             10 Bahasa Global
           </p>
-          <div id="mobileLangGrid" class="grid grid-cols-2 gap-1.5"></div>
+          <div
+            id="mobileLangGrid"
+            class="grid grid-cols-2 sm:grid-cols-3 gap-1.5"
+          ></div>
         </div>
       </div>
     </header>
@@ -1148,7 +1509,7 @@
     <!-- DASHBOARD ADMIN -->
     <section
       id="admin-dashboard"
-      class="hidden relative z-10 pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
+      class="hidden relative z-10 pt-28 sm:pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
     >
       <div
         class="bg-gradient-to-r from-aceh-maroonDark via-aceh-maroon to-stone-900 text-white rounded-[2rem] p-6 sm:p-8 shadow-float mb-8 border border-aceh-gold/40 flex flex-col md:flex-row md:items-center justify-between gap-6"
@@ -1173,7 +1534,7 @@
           <button
             type="button"
             onclick="exitAdminViewIfOpen()"
-            class="bg-aceh-gold hover:bg-amber-400 text-aceh-ink text-xs sm:text-sm font-bold px-5 py-3 rounded-full shadow-md transition flex items-center gap-2"
+            class="bg-aceh-gold hover:bg-amber-400 text-aceh-ink text-xs sm:text-sm font-bold px-5 py-3 rounded-full shadow-md transition flex items-center gap-2 cursor-pointer"
           >
             <span>Kembali ke Tampilan Publik</span>
           </button>
@@ -1255,7 +1616,7 @@
           type="button"
           onclick="switchAdminTab('destinasi')"
           data-admtab="destinasi"
-          class="adm-tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-aceh-maroon text-white shadow-sm transition"
+          class="adm-tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-aceh-maroon text-white shadow-sm transition cursor-pointer"
         >
           <span>Kelola Destinasi &amp; Peta</span>
         </button>
@@ -1263,7 +1624,7 @@
           type="button"
           onclick="switchAdminTab('pemandu')"
           data-admtab="pemandu"
-          class="adm-tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-aceh-muted border border-stone-200 hover:bg-stone-100 transition"
+          class="adm-tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-aceh-muted border border-stone-200 hover:bg-stone-100 transition cursor-pointer"
         >
           <span>Kelola Pemandu Lokal</span>
         </button>
@@ -1271,7 +1632,7 @@
           type="button"
           onclick="switchAdminTab('pesanan')"
           data-admtab="pesanan"
-          class="adm-tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-aceh-muted border border-stone-200 hover:bg-stone-100 transition"
+          class="adm-tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-aceh-muted border border-stone-200 hover:bg-stone-100 transition cursor-pointer"
         >
           <span>Daftar Pesanan Masuk</span>
         </button>
@@ -1288,7 +1649,7 @@
       <!-- 2. HERO SECTION -->
       <section
         id="beranda"
-        class="relative w-full min-h-screen flex flex-col justify-between overflow-hidden pb-10 sm:pb-12 px-4 sm:px-6 lg:px-10"
+        class="relative w-full min-h-[86vh] sm:min-h-screen flex flex-col justify-between overflow-hidden pb-8 sm:pb-12 px-3.5 sm:px-6 lg:px-10"
       >
         <img
           src="pembuka.webp"
@@ -1308,20 +1669,21 @@
           class="absolute inset-0 z-0 bg-gradient-to-r from-black/50 via-transparent to-transparent pointer-events-none"
         ></div>
 
-        <!-- Baris Atas Hero -->
         <div
           class="relative z-10 max-w-7xl mx-auto w-full flex items-start justify-between gap-4"
         >
-          <div>
+          <div class="hero-stagger-item">
             <p
-              class="inline-flex items-center gap-2 text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-white bg-aceh-maroon/90 backdrop-blur-md px-4 py-1.5 rounded-full border border-aceh-gold/50 shadow-sm"
+              class="inline-flex items-center gap-2 text-[10px] sm:text-xs font-bold uppercase tracking-[0.16em] text-white bg-aceh-maroon/90 backdrop-blur-md px-3.5 sm:px-4 py-1.5 rounded-full border border-aceh-gold/50 shadow-sm"
             >
               <span>JAKACEH •</span>
-              <span>KENALI ACEH BARU JELAJAHI</span>
+              <span>KENALI ACEH, BARU JELAJAHI</span>
             </p>
           </div>
 
-          <div class="hidden md:flex flex-col items-end text-right select-none">
+          <div
+            class="hero-bubble-pop hidden md:flex flex-col items-end text-right select-none"
+          >
             <span
               class="handwritten-note text-aceh-maroonDark text-lg leading-tight font-semibold bg-white/95 backdrop-blur-md px-4 py-2 rounded-2xl border border-aceh-gold/50 shadow-md"
             >
@@ -1330,19 +1692,18 @@
           </div>
         </div>
 
-        <!-- Baris Tengah Hero -->
         <div
-          class="relative z-10 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-end my-7 sm:my-9"
+          class="relative z-10 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-end my-6 sm:my-9"
         >
           <div class="lg:col-span-7 text-white">
             <h1
-              class="font-display font-bold text-4xl sm:text-6xl lg:text-[64px] tracking-tight leading-[1.06] mb-4 hero-text-shadow"
+              class="hero-stagger-item font-display font-bold text-3xl sm:text-5xl lg:text-[62px] tracking-tight leading-[1.06] mb-3.5 sm:mb-4 hero-text-shadow"
             >
               <span>Kenali Aceh</span><br />
               <span class="text-aceh-goldLight">Baru Jelajahi.</span>
             </h1>
             <p
-              class="text-white/95 font-normal text-sm sm:text-base lg:text-[17px] leading-relaxed max-w-xl mb-7 hero-text-shadow"
+              class="hero-stagger-item text-white/95 font-normal text-xs sm:text-base lg:text-[17px] leading-relaxed max-w-xl mb-6 sm:mb-7 hero-text-shadow"
             >
               Lebih dari sekadar pesona pesisir pantai. Pahami hangatnya adat
               Peusijuek, aturan syariat yang ramah wisatawan, cita rasa kuliner
@@ -1350,11 +1711,13 @@
               penjuru Aceh dengan percaya diri.
             </p>
 
-            <div class="flex flex-wrap items-center gap-3.5 sm:gap-4 mb-8">
+            <div
+              class="hero-bubble-pop flex flex-wrap items-center gap-3 sm:gap-4 mb-6 sm:mb-8"
+            >
               <button
                 type="button"
-                onclick="scrollToSection('jelajah-peta')"
-                class="bg-aceh-maroon hover:bg-aceh-maroonDark text-white font-display font-bold text-sm px-6 py-3.5 rounded-full shadow-lg hover:shadow-gold transition-all flex items-center gap-2.5 border border-aceh-gold/60"
+                onclick="navigateToView('jelajah-peta')"
+                class="bg-aceh-maroon hover:bg-aceh-maroonDark text-white font-display font-bold text-xs sm:text-sm px-5 sm:px-6 py-3 sm:py-3.5 rounded-full shadow-lg hover:shadow-gold transition-all flex items-center gap-2 border border-aceh-gold/60 cursor-pointer"
               >
                 <span>Jelajahi Aceh</span>
                 <svg class="w-4 h-4"><use href="#ico-arrow-right" /></svg>
@@ -1363,10 +1726,10 @@
               <button
                 type="button"
                 onclick="openStoryAudioModal()"
-                class="hero-play-btn flex items-center gap-3 group text-left backdrop-blur-md pr-4 pl-1.5 py-1.5 rounded-full border border-aceh-gold/50 shadow-md transition"
+                class="hero-play-btn flex items-center gap-2.5 sm:gap-3 group text-left backdrop-blur-md pr-3.5 sm:pr-4 pl-1.5 py-1.5 rounded-full border border-aceh-gold/50 shadow-md transition cursor-pointer"
               >
                 <span
-                  class="w-10 h-10 rounded-full bg-aceh-gold text-aceh-ink font-bold flex items-center justify-center text-sm shadow-sm group-hover:scale-105 transition shrink-0"
+                  class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-aceh-gold text-aceh-ink font-bold flex items-center justify-center text-sm shadow-sm group-hover:scale-105 transition shrink-0"
                 >
                   <svg class="w-4 h-4"><use href="#ico-play" /></svg>
                 </span>
@@ -1374,7 +1737,8 @@
                   <span class="block text-xs font-bold text-aceh-ink"
                     >Putar Cerita</span
                   >
-                  <span class="block text-[11px] font-normal text-aceh-muted"
+                  <span
+                    class="block text-[10px] sm:text-[11px] font-normal text-aceh-muted"
                     >Budaya &amp; UMKM</span
                   >
                 </span>
@@ -1382,37 +1746,43 @@
             </div>
 
             <div
-              class="inline-flex flex-wrap items-center gap-5 sm:gap-7 bg-black/40 backdrop-blur-md px-5 py-3 rounded-2xl border border-white/20"
+              class="hero-stagger-item inline-flex flex-wrap items-center gap-4 sm:gap-7 bg-black/40 backdrop-blur-md px-4 sm:px-5 py-2.5 sm:py-3 rounded-2xl border border-white/20"
             >
               <div>
                 <div
-                  class="font-display font-bold text-xl sm:text-2xl text-white"
+                  class="font-display font-bold text-lg sm:text-2xl text-white"
                 >
                   23
                 </div>
-                <div class="text-[11px] font-normal text-amber-100/90">
+                <div
+                  class="text-[10px] sm:text-[11px] font-normal text-amber-100/90"
+                >
                   Kab/Kota Aceh
                 </div>
               </div>
-              <div class="h-7 w-px bg-white/25"></div>
+              <div class="h-6 sm:h-7 w-px bg-white/25"></div>
               <div>
                 <div
-                  class="font-display font-bold text-xl sm:text-2xl text-white"
+                  class="font-display font-bold text-lg sm:text-2xl text-white"
                 >
                   5 Pilar
                 </div>
-                <div class="text-[11px] font-normal text-amber-100/90">
+                <div
+                  class="text-[10px] sm:text-[11px] font-normal text-amber-100/90"
+                >
                   Wisata Terpadu
                 </div>
               </div>
-              <div class="h-7 w-px bg-white/25"></div>
+              <div class="h-6 sm:h-7 w-px bg-white/25"></div>
               <div>
                 <div
-                  class="font-display font-bold text-xl sm:text-2xl text-aceh-goldBright inline-flex items-center gap-1"
+                  class="font-display font-bold text-lg sm:text-2xl text-aceh-goldBright inline-flex items-center gap-1"
                 >
                   4.9 <svg class="w-4 h-4"><use href="#ico-star" /></svg>
                 </div>
-                <div class="text-[11px] font-normal text-amber-100/90">
+                <div
+                  class="text-[10px] sm:text-[11px] font-normal text-amber-100/90"
+                >
                   Panduan Adab
                 </div>
               </div>
@@ -1421,18 +1791,18 @@
 
           <div class="lg:col-span-5 flex lg:justify-end">
             <div
-              class="bg-white/95 backdrop-blur-xl rounded-3xl p-4 sm:p-5 shadow-float border border-aceh-gold/50 w-full max-w-md text-aceh-ink"
+              class="hero-bubble-pop bg-white/95 backdrop-blur-xl rounded-3xl p-4 sm:p-5 shadow-float border border-aceh-gold/50 w-full max-w-md text-aceh-ink"
             >
-              <div class="flex items-center gap-4">
+              <div class="flex items-center gap-3.5 sm:gap-4">
                 <img
                   id="heroWidgetThumb"
-                  src="https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&w=300&q=80"
+                  src="https://dispar.bandaacehkota.go.id/wp-content/uploads/sites/53/2024/05/WhatsApp-Image-2024-05-02-at-11.34.55.jpeg"
                   onerror="
                     this.src =
                       'https://placehold.co/200x200/7D0E12/F3D58D?text=Aceh'
                   "
                   alt="Sorotan Destinasi Aceh"
-                  class="w-20 h-24 rounded-2xl object-cover shrink-0 border border-aceh-gold/30"
+                  class="w-16 h-20 sm:w-20 sm:h-24 rounded-2xl object-cover shrink-0 border border-aceh-gold/30"
                 />
 
                 <div class="flex-1 min-w-0">
@@ -1443,12 +1813,12 @@
                       <use href="#ico-map-pin" />
                     </svg>
                     <span id="heroWidgetLocation" class="truncate"
-                      >Banda Aceh &amp; Sabang, Aceh</span
+                      >Banda Aceh, Aceh</span
                     >
                   </div>
                   <div class="flex items-baseline gap-2">
                     <span
-                      class="font-display font-bold text-2xl sm:text-3xl text-aceh-ink"
+                      class="font-display font-bold text-xl sm:text-3xl text-aceh-ink"
                       >4.9</span
                     >
                     <span
@@ -1465,11 +1835,9 @@
                     id="heroWidgetTitle"
                     class="font-bold text-xs sm:text-sm text-aceh-ink truncate mt-0.5"
                   >
-                    Masjid Raya &amp; Teluk Iboih
+                    Masjid Raya Baiturrahman
                   </p>
-                  <p class="text-[11px] text-aceh-muted">
-                    23 Daerah • Ramah Wisatawan
-                  </p>
+                  <p class="text-[11px] text-aceh-muted">Ramah Wisatawan</p>
                 </div>
 
                 <div
@@ -1481,7 +1849,7 @@
                   </div>
                   <div>
                     <span class="text-aceh-muted block text-[10px]">Akses</span
-                    ><strong class="text-aceh-ink">Darat &amp; Laut</strong>
+                    ><strong class="text-aceh-ink">Darat</strong>
                   </div>
                   <div>
                     <span class="text-aceh-muted block text-[10px]">Indeks</span
@@ -1496,10 +1864,10 @@
                 <button
                   type="button"
                   onclick="
-                    scrollToSection('peta');
+                    navigateToView('peta');
                     setTimeout(startRealTimeGPS, 350);
                   "
-                  class="flex-1 bg-aceh-maroon hover:bg-aceh-maroonDark text-white text-xs font-bold py-2.5 px-4 rounded-full transition flex items-center justify-center gap-1.5 shadow-sm"
+                  class="flex-1 bg-aceh-maroon hover:bg-aceh-maroonDark text-white text-xs font-bold py-2.5 px-4 rounded-full transition flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
                 >
                   <span>Buka Peta</span>
                   <svg class="w-3.5 h-3.5"><use href="#ico-arrow-right" /></svg>
@@ -1510,7 +1878,7 @@
                   onclick="toggleHeroBookmark()"
                   aria-label="Simpan Destinasi"
                   title="Simpan ke Daftar Wisata"
-                  class="w-10 h-10 rounded-full bg-aceh-ivory hover:bg-amber-100 text-aceh-maroon border border-aceh-gold/40 flex items-center justify-center transition"
+                  class="w-10 h-10 rounded-full bg-aceh-ivory hover:bg-amber-100 text-aceh-maroon border border-aceh-gold/40 flex items-center justify-center transition cursor-pointer"
                 >
                   <svg class="w-4 h-4"><use href="#ico-bookmark" /></svg>
                 </button>
@@ -1519,9 +1887,8 @@
           </div>
         </div>
 
-        <!-- Baris Bawah Hero -->
         <div
-          class="relative z-10 max-w-7xl mx-auto w-full bg-white/95 backdrop-blur-xl rounded-[1.75rem] p-4 sm:p-5 shadow-float border border-aceh-gold/45"
+          class="hero-stagger-item relative z-10 max-w-7xl mx-auto w-full bg-white/95 backdrop-blur-xl rounded-[1.75rem] p-4 sm:p-5 shadow-float border border-aceh-gold/45"
         >
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
             <div class="lg:col-span-3 px-1">
@@ -1531,7 +1898,7 @@
                 — JELAJAHI ACEH
               </span>
               <h2
-                class="font-display font-bold text-xl text-aceh-ink leading-tight mb-1.5"
+                class="font-display font-bold text-lg sm:text-xl text-aceh-ink leading-tight mb-1.5"
               >
                 Destinasi Pilihan Aceh
               </h2>
@@ -1541,8 +1908,8 @@
               </p>
               <button
                 type="button"
-                onclick="scrollToSection('jelajah-peta')"
-                class="text-xs font-bold text-aceh-ink hover:text-aceh-maroon bg-aceh-ivory hover:bg-aceh-maroonSoft border border-aceh-gold/40 px-4 py-2 rounded-full transition inline-flex items-center gap-1.5"
+                onclick="navigateToView('jelajah-peta')"
+                class="text-xs font-bold text-aceh-ink hover:text-aceh-maroon bg-aceh-ivory hover:bg-aceh-maroonSoft border border-aceh-gold/40 px-4 py-2 rounded-full transition inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <span>Lihat Semua</span>
                 <svg class="w-3.5 h-3.5"><use href="#ico-arrow-right" /></svg>
@@ -1573,8 +1940,8 @@
               </div>
               <button
                 type="button"
-                onclick="scrollToSection('pemandu-ai')"
-                class="mt-3 w-full bg-aceh-gold hover:bg-amber-400 text-aceh-ink font-bold text-xs py-2.5 px-4 rounded-full transition flex items-center justify-center gap-2 shadow-sm"
+                onclick="navigateToView('pemandu-ai')"
+                class="mt-3 w-full bg-aceh-gold hover:bg-amber-400 text-aceh-ink font-bold text-xs py-2.5 px-4 rounded-full transition flex items-center justify-center gap-2 shadow-sm cursor-pointer"
               >
                 <svg class="w-3.5 h-3.5"><use href="#ico-arrow-right" /></svg>
                 <span>Pesan Sekarang</span>
@@ -1591,20 +1958,20 @@
       <!-- 3. SECTION 1: KENALI ACEH -->
       <section
         id="kenali-aceh"
-        class="py-16 lg:py-24 px-4 sm:px-6 lg:px-8 relative z-10"
+        class="py-14 sm:py-16 lg:py-24 px-4 sm:px-6 lg:px-8 relative z-10 scroll-mt-24"
       >
         <div class="max-w-7xl mx-auto">
-          <div class="text-center max-w-3xl mx-auto mb-12">
+          <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
             <span
               class="inline-block text-xs font-bold uppercase tracking-widest text-aceh-maroon bg-aceh-maroonSoft border border-aceh-gold/40 px-4 py-1.5 rounded-full mb-3"
               >Langkah 1 • Pahami Akar &amp; Identitas</span
             >
             <h2
-              class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-aceh-ink tracking-tight mb-4"
+              class="font-display font-bold text-2xl sm:text-4xl lg:text-5xl text-aceh-ink tracking-tight mb-4"
             >
               Kenali Aceh Lebih Dekat
             </h2>
-            <p class="text-aceh-muted text-base sm:text-lg">
+            <p class="text-aceh-muted text-sm sm:text-lg">
               Sebelum menjejakkan kaki di Tanah Rencong, mari selami sejarah
               peradabannya, kearifan adat istiadat, kekayaan kuliner rempah,
               serta sapaan hangat bahasa Aceh sehari-hari.
@@ -1612,14 +1979,14 @@
           </div>
 
           <div
-            class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-10"
+            class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8 sm:mb-10"
             id="kenaliTabs"
           >
             <button
               type="button"
               onclick="switchKenaliTab('sejarah')"
               data-tab="sejarah"
-              class="kenali-tab-btn inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-bold transition-all bg-aceh-maroon text-white shadow-md border border-aceh-gold/50"
+              class="kenali-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-bold transition-all bg-aceh-maroon text-white shadow-md border border-aceh-gold/50 cursor-pointer"
             >
               <svg class="w-4 h-4"><use href="#ico-landmark" /></svg>
               <span>Sejarah Peradaban</span>
@@ -1628,7 +1995,7 @@
               type="button"
               onclick="switchKenaliTab('budaya')"
               data-tab="budaya"
-              class="kenali-tab-btn inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-bold transition-all bg-white text-aceh-muted hover:bg-aceh-maroonSoft border border-aceh-gold/30"
+              class="kenali-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-bold transition-all bg-white text-aceh-muted hover:bg-aceh-maroonSoft border border-aceh-gold/30 cursor-pointer"
             >
               <svg class="w-4 h-4"><use href="#ico-sparkles" /></svg>
               <span>Budaya &amp; Adat</span>
@@ -1637,7 +2004,7 @@
               type="button"
               onclick="switchKenaliTab('kuliner')"
               data-tab="kuliner"
-              class="kenali-tab-btn inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-bold transition-all bg-white text-aceh-muted hover:bg-aceh-maroonSoft border border-aceh-gold/30"
+              class="kenali-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-bold transition-all bg-white text-aceh-muted hover:bg-aceh-maroonSoft border border-aceh-gold/30 cursor-pointer"
             >
               <svg class="w-4 h-4"><use href="#ico-utensils" /></svg>
               <span>Kuliner Khas</span>
@@ -1646,7 +2013,7 @@
               type="button"
               onclick="switchKenaliTab('bahasa')"
               data-tab="bahasa"
-              class="kenali-tab-btn inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-bold transition-all bg-white text-aceh-muted hover:bg-aceh-maroonSoft border border-aceh-gold/30"
+              class="kenali-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-bold transition-all bg-white text-aceh-muted hover:bg-aceh-maroonSoft border border-aceh-gold/30 cursor-pointer"
             >
               <svg class="w-4 h-4"><use href="#ico-message" /></svg>
               <span>Kamus Bahasa Sehari-hari</span>
@@ -1655,7 +2022,7 @@
 
           <div
             id="kenaliContentArea"
-            class="bg-white rounded-[2rem] border border-aceh-gold/35 shadow-soft p-6 sm:p-10 transition-all"
+            class="bg-white rounded-[2rem] border border-aceh-gold/35 shadow-soft p-5 sm:p-10 transition-all"
           ></div>
         </div>
       </section>
@@ -1663,11 +2030,11 @@
       <!-- 4. SECTION 2: PANDUAN ADAB & ETIKA WISATAWAN -->
       <section
         id="panduan-adab"
-        class="py-16 lg:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-aceh-maroonSoft/75 via-amber-50/40 to-aceh-ivory border-y border-aceh-gold/30 relative z-10"
+        class="py-14 sm:py-16 lg:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-aceh-maroonSoft/75 via-amber-50/40 to-aceh-ivory border-y border-aceh-gold/30 relative z-10 scroll-mt-24"
       >
         <div class="max-w-7xl mx-auto">
           <div
-            class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12"
+            class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12"
           >
             <div class="max-w-2xl">
               <span
@@ -1675,11 +2042,11 @@
                 >Langkah 2 • Wisata Nyaman &amp; Penuh Hormat</span
               >
               <h2
-                class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-aceh-ink tracking-tight mb-4"
+                class="font-display font-bold text-2xl sm:text-4xl lg:text-5xl text-aceh-ink tracking-tight mb-4"
               >
                 Panduan Adab &amp; Etika di Aceh
               </h2>
-              <p class="text-aceh-muted text-base sm:text-lg">
+              <p class="text-aceh-muted text-sm sm:text-lg">
                 Masyarakat Aceh sangat terbuka dan memuliakan tamu (Peumulia
                 Jamee). Panduan praktis ini dirangkum dengan bahasa sederhana
                 agar wisatawan Muslim maupun Non-Muslim merasa aman, dihormati,
@@ -1707,7 +2074,7 @@
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
             <div
-              class="bg-white rounded-3xl p-7 border border-aceh-gold/30 shadow-soft hover:shadow-gold transition-all flex flex-col justify-between"
+              class="bg-white rounded-3xl p-6 sm:p-7 border border-aceh-gold/30 shadow-soft hover:shadow-gold transition-all flex flex-col justify-between"
             >
               <div>
                 <div
@@ -1751,7 +2118,7 @@
             </div>
 
             <div
-              class="bg-white rounded-3xl p-7 border border-aceh-gold/30 shadow-soft hover:shadow-gold transition-all flex flex-col justify-between"
+              class="bg-white rounded-3xl p-6 sm:p-7 border border-aceh-gold/30 shadow-soft hover:shadow-gold transition-all flex flex-col justify-between"
             >
               <div>
                 <div
@@ -1796,7 +2163,7 @@
             </div>
 
             <div
-              class="bg-white rounded-3xl p-7 border border-aceh-gold/30 shadow-soft hover:shadow-gold transition-all flex flex-col justify-between"
+              class="bg-white rounded-3xl p-6 sm:p-7 border border-aceh-gold/30 shadow-soft hover:shadow-gold transition-all flex flex-col justify-between"
             >
               <div>
                 <div
@@ -1894,10 +2261,10 @@
         </div>
       </section>
 
-      <!-- 5. SECTION 3: JELAJAH DESTINASI (KATALOG PERTAMA) & PETA REAL-TIME (SETELAH KATALOG) -->
+      <!-- 5. SECTION 3: JELAJAH DESTINASI & PETA REAL-TIME -->
       <section
         id="jelajah-peta"
-        class="py-16 lg:py-24 px-4 sm:px-6 lg:px-8 relative z-10"
+        class="py-14 sm:py-16 lg:py-24 px-4 sm:px-6 lg:px-8 relative z-10 scroll-mt-24"
       >
         <div class="max-w-7xl mx-auto">
           <div
@@ -1909,11 +2276,11 @@
                 >Langkah 3 • Eksplorasi Seluruh Aceh</span
               >
               <h2
-                class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-aceh-ink tracking-tight mb-3"
+                class="font-display font-bold text-2xl sm:text-4xl lg:text-5xl text-aceh-ink tracking-tight mb-3"
               >
                 Jelajah Destinasi &amp; Peta Kabupaten
               </h2>
-              <p class="text-aceh-muted text-base sm:text-lg max-w-2xl">
+              <p class="text-aceh-muted text-sm sm:text-lg max-w-2xl">
                 Temukan kurasi destinasi lintas 5 pilar wisata lengkap dengan
                 informasi akses transportasi, estimasi biaya, fasilitas, dan
                 catatan etika lokal.
@@ -1924,7 +2291,7 @@
               <select
                 id="sectionKabupatenFilter"
                 onchange="syncAndFilterDestinations()"
-                class="bg-white border border-aceh-gold/50 text-aceh-ink text-sm font-bold rounded-full px-4 py-2.5 focus:outline-none focus:border-aceh-maroon shadow-sm"
+                class="bg-white border border-aceh-gold/50 text-aceh-ink text-xs sm:text-sm font-bold rounded-full px-4 py-2.5 focus:outline-none focus:border-aceh-maroon shadow-sm"
               >
                 <option value="Semua">Semua 23 Kabupaten/Kota</option>
                 <option value="Banda Aceh">Kota Banda Aceh</option>
@@ -1954,7 +2321,7 @@
               <button
                 type="button"
                 onclick="resetDestinationFilters()"
-                class="text-xs font-bold text-aceh-maroon hover:text-aceh-bronze underline px-2 py-1"
+                class="text-xs font-bold text-aceh-maroon hover:text-aceh-bronze underline px-2 py-1 cursor-pointer"
               >
                 Reset Filter
               </button>
@@ -1969,7 +2336,7 @@
               type="button"
               onclick="setPillarFilter('Semua')"
               data-pillar="Semua"
-              class="pillar-btn shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold bg-aceh-maroon text-white shadow-sm transition border border-aceh-gold/50"
+              class="pillar-btn shrink-0 inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-aceh-maroon text-white shadow-sm transition border border-aceh-gold/50 cursor-pointer"
             >
               <span>Semua Pilar</span>
             </button>
@@ -1977,7 +2344,7 @@
               type="button"
               onclick="setPillarFilter('Wisata Religi')"
               data-pillar="Wisata Religi"
-              class="pillar-btn shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold bg-white text-aceh-muted border border-aceh-gold/30 hover:bg-aceh-maroonSoft transition"
+              class="pillar-btn shrink-0 inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-aceh-muted border border-aceh-gold/30 hover:bg-aceh-maroonSoft transition cursor-pointer"
             >
               <svg class="w-4 h-4"><use href="#ico-landmark" /></svg
               ><span>Wisata Religi</span>
@@ -1986,7 +2353,7 @@
               type="button"
               onclick="setPillarFilter('Wisata Kuliner')"
               data-pillar="Wisata Kuliner"
-              class="pillar-btn shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold bg-white text-aceh-muted border border-aceh-gold/30 hover:bg-aceh-maroonSoft transition"
+              class="pillar-btn shrink-0 inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-aceh-muted border border-aceh-gold/30 hover:bg-aceh-maroonSoft transition cursor-pointer"
             >
               <svg class="w-4 h-4"><use href="#ico-utensils" /></svg
               ><span>Wisata Kuliner</span>
@@ -1995,7 +2362,7 @@
               type="button"
               onclick="setPillarFilter('Wisata Alam')"
               data-pillar="Wisata Alam"
-              class="pillar-btn shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold bg-white text-aceh-muted border border-aceh-gold/30 hover:bg-aceh-maroonSoft transition"
+              class="pillar-btn shrink-0 inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-aceh-muted border border-aceh-gold/30 hover:bg-aceh-maroonSoft transition cursor-pointer"
             >
               <svg class="w-4 h-4"><use href="#ico-mountain" /></svg
               ><span>Wisata Alam</span>
@@ -2004,7 +2371,7 @@
               type="button"
               onclick="setPillarFilter('Wisata Sejarah')"
               data-pillar="Wisata Sejarah"
-              class="pillar-btn shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold bg-white text-aceh-muted border border-aceh-gold/30 hover:bg-aceh-maroonSoft transition"
+              class="pillar-btn shrink-0 inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-aceh-muted border border-aceh-gold/30 hover:bg-aceh-maroonSoft transition cursor-pointer"
             >
               <svg class="w-4 h-4"><use href="#ico-map-pin" /></svg
               ><span>Wisata Sejarah</span>
@@ -2013,7 +2380,7 @@
               type="button"
               onclick="setPillarFilter('Wisata Budaya & Adat')"
               data-pillar="Wisata Budaya & Adat"
-              class="pillar-btn shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold bg-white text-aceh-muted border border-aceh-gold/30 hover:bg-aceh-maroonSoft transition"
+              class="pillar-btn shrink-0 inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-aceh-muted border border-aceh-gold/30 hover:bg-aceh-maroonSoft transition cursor-pointer"
             >
               <svg class="w-4 h-4"><use href="#ico-sparkles" /></svg
               ><span>Wisata Budaya &amp; Adat</span>
@@ -2021,7 +2388,7 @@
           </div>
 
           <div
-            class="bg-white rounded-3xl p-5 border border-aceh-gold/35 shadow-soft mb-8"
+            class="bg-white rounded-3xl p-4 sm:p-5 border border-aceh-gold/35 shadow-soft mb-8"
           >
             <div
               class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3"
@@ -2032,17 +2399,16 @@
               >
               <span
                 id="destinationCountLabel"
-                class="text-xs font-bold text-aceh-maroon bg-aceh-maroonSoft border border-aceh-maroon/20 px-3 py-1 rounded-full"
+                class="text-xs font-bold text-aceh-maroon bg-aceh-maroonSoft border border-aceh-maroon/20 px-3 py-1 rounded-full self-start sm:self-auto"
                 >14 destinasi pilihan</span
               >
             </div>
             <div class="flex flex-wrap gap-2" id="regencyQuickChips"></div>
           </div>
 
-          <!-- 1. KATALOG DESTINASI WISATA (TAMPIL PERTAMA) -->
           <div
             id="destinationsGrid"
-            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 mb-10"
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 mb-10"
           ></div>
 
           <div
@@ -2058,16 +2424,15 @@
             <button
               type="button"
               onclick="resetDestinationFilters()"
-              class="bg-aceh-maroon text-white text-sm font-bold px-6 py-2.5 rounded-full hover:bg-aceh-maroonDark transition"
+              class="bg-aceh-maroon text-white text-sm font-bold px-6 py-2.5 rounded-full hover:bg-aceh-maroonDark transition cursor-pointer"
             >
               Tampilkan Semua Destinasi
             </button>
           </div>
 
-          <!-- 2. PETA INTERAKTIF & PEMANTAU LOKASI REAL-TIME (TAMPIL SETELAH KATALOG) -->
           <div
             id="peta"
-            class="bg-white rounded-[2rem] border-2 border-aceh-gold/45 shadow-float overflow-hidden"
+            class="bg-white rounded-[2rem] border-2 border-aceh-gold/45 shadow-float overflow-hidden scroll-mt-24"
           >
             <div
               class="bg-gradient-to-r from-aceh-maroonDark via-aceh-maroon to-stone-900 text-white p-5 sm:p-6"
@@ -2097,7 +2462,7 @@
                     id="btnStartGps"
                     type="button"
                     onclick="startRealTimeGPS()"
-                    class="bg-aceh-gold hover:bg-amber-400 text-aceh-ink font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-md transition flex items-center gap-2"
+                    class="bg-aceh-gold hover:bg-amber-400 text-aceh-ink font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-md transition flex items-center gap-2 cursor-pointer"
                   >
                     <svg class="w-4 h-4 shrink-0"><use href="#ico-gps" /></svg>
                     <span>Pantau Lokasi Saya (Real-Time)</span>
@@ -2106,7 +2471,7 @@
                     id="btnStopGps"
                     type="button"
                     onclick="stopRealTimeGPS()"
-                    class="hidden bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-md transition"
+                    class="hidden bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-md transition cursor-pointer"
                   >
                     <span>Hentikan Pelacakan</span>
                   </button>
@@ -2114,7 +2479,7 @@
                     <button
                       type="button"
                       onclick="toggleSimGpsMenu()"
-                      class="bg-white/15 hover:bg-white/25 text-white border border-aceh-gold/50 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full transition flex items-center gap-2"
+                      class="bg-white/15 hover:bg-white/25 text-white border border-aceh-gold/50 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full transition flex items-center gap-2 cursor-pointer"
                     >
                       <span>Simulasi GPS di Aceh</span>
                       <svg class="w-3 h-3">
@@ -2139,7 +2504,7 @@
                             'Masjid Raya Baiturrahman, Banda Aceh',
                           )
                         "
-                        class="w-full text-left rtl:text-right px-3.5 py-2 text-xs font-semibold hover:bg-aceh-maroonSoft"
+                        class="w-full text-left rtl:text-right px-3.5 py-2 text-xs font-semibold hover:bg-aceh-maroonSoft cursor-pointer"
                       >
                         Masjid Raya Baiturrahman
                       </button>
@@ -2152,7 +2517,7 @@
                             'Pantai Iboih & Rubiah, Sabang',
                           )
                         "
-                        class="w-full text-left rtl:text-right px-3.5 py-2 text-xs font-semibold hover:bg-aceh-maroonSoft"
+                        class="w-full text-left rtl:text-right px-3.5 py-2 text-xs font-semibold hover:bg-aceh-maroonSoft cursor-pointer"
                       >
                         Pantai Iboih, Sabang
                       </button>
@@ -2165,7 +2530,7 @@
                             'Meulaboh, Aceh Barat',
                           )
                         "
-                        class="w-full text-left rtl:text-right px-3.5 py-2 text-xs font-semibold hover:bg-aceh-maroonSoft"
+                        class="w-full text-left rtl:text-right px-3.5 py-2 text-xs font-semibold hover:bg-aceh-maroonSoft cursor-pointer"
                       >
                         Meulaboh, Aceh Barat
                       </button>
@@ -2178,7 +2543,7 @@
                             'Danau Laut Tawar, Takengon',
                           )
                         "
-                        class="w-full text-left rtl:text-right px-3.5 py-2 text-xs font-semibold hover:bg-aceh-maroonSoft"
+                        class="w-full text-left rtl:text-right px-3.5 py-2 text-xs font-semibold hover:bg-aceh-maroonSoft cursor-pointer"
                       >
                         Danau Laut Tawar, Takengon
                       </button>
@@ -2191,7 +2556,7 @@
                             'Islamic Center, Lhokseumawe',
                           )
                         "
-                        class="w-full text-left rtl:text-right px-3.5 py-2 text-xs font-semibold hover:bg-aceh-maroonSoft"
+                        class="w-full text-left rtl:text-right px-3.5 py-2 text-xs font-semibold hover:bg-aceh-maroonSoft cursor-pointer"
                       >
                         Islamic Center, Lhokseumawe
                       </button>
@@ -2246,11 +2611,11 @@
             <div class="relative">
               <div
                 id="acehInteractiveMap"
-                class="w-full h-[380px] sm:h-[440px] z-10 bg-aceh-ivory"
+                class="w-full h-[320px] sm:h-[380px] lg:h-[440px] z-10 bg-aceh-ivory"
               ></div>
               <div
                 id="acehFallbackVectorMap"
-                class="hidden w-full h-[380px] sm:h-[440px] bg-gradient-to-br from-[#F4EDE2] via-[#FAF6F0] to-[#EFE5D5] relative overflow-hidden p-4 select-none"
+                class="hidden w-full h-[320px] sm:h-[380px] lg:h-[440px] bg-gradient-to-br from-[#F4EDE2] via-[#FAF6F0] to-[#EFE5D5] relative overflow-hidden p-4 select-none"
               >
                 <svg
                   id="acehSvgCanvas"
@@ -2333,11 +2698,11 @@
       <!-- 6. SECTION 4: CERITA WARGA & UMKM ACEH -->
       <section
         id="cerita-warga"
-        class="py-16 lg:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-aceh-maroonDark via-[#380608] to-stone-950 text-white rounded-[2.5rem] mx-2 sm:mx-6 lg:mx-8 my-6 relative overflow-hidden z-10 border border-aceh-gold/40"
+        class="py-14 sm:py-16 lg:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-aceh-maroonDark via-[#380608] to-stone-950 text-white rounded-[2rem] sm:rounded-[2.5rem] mx-2 sm:mx-6 lg:mx-8 my-6 relative overflow-hidden z-10 border border-aceh-gold/40 scroll-mt-24"
       >
         <div class="max-w-7xl mx-auto relative z-10">
           <div
-            class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12"
+            class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12"
           >
             <div class="max-w-2xl">
               <span
@@ -2348,11 +2713,11 @@
                 >
               </span>
               <h2
-                class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight mb-4"
+                class="font-display font-bold text-2xl sm:text-4xl lg:text-5xl tracking-tight mb-4"
               >
                 Cerita Warga &amp; Pelaku UMKM
               </h2>
-              <p class="text-amber-100/85 text-base sm:text-lg">
+              <p class="text-amber-100/85 text-sm sm:text-lg">
                 Dengarkan langsung kisah penjaga tradisi, maestro tari, perajin
                 tenun songket &amp; rencong, hingga petani kopi Gayo yang
                 menghidupkan napas budaya Aceh.
@@ -2369,7 +2734,7 @@
           </div>
 
           <div
-            class="grid grid-cols-1 md:grid-cols-3 gap-7"
+            class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7"
             id="ceritaWargaGrid"
           ></div>
         </div>
@@ -2378,20 +2743,20 @@
       <!-- 7. SECTION 5: PEMANDU LOKAL & ASISTEN AI JAKACEH -->
       <section
         id="pemandu-ai"
-        class="py-16 lg:py-24 px-4 sm:px-6 lg:px-8 relative z-10"
+        class="py-14 sm:py-16 lg:py-24 px-4 sm:px-6 lg:px-8 relative z-10 scroll-mt-24"
       >
         <div class="max-w-7xl mx-auto">
-          <div class="text-center max-w-3xl mx-auto mb-14">
+          <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
             <span
               class="inline-block text-xs font-bold uppercase tracking-widest text-aceh-maroon bg-aceh-maroonSoft border border-aceh-gold/40 px-4 py-1.5 rounded-full mb-3"
               >Langkah 4 • Pendampingan Cerdas &amp; Lokal</span
             >
             <h2
-              class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-aceh-ink tracking-tight mb-4"
+              class="font-display font-bold text-2xl sm:text-4xl lg:text-5xl text-aceh-ink tracking-tight mb-4"
             >
               Pemandu Lokal &amp; Asisten AI JakAceh
             </h2>
-            <p class="text-aceh-muted text-base sm:text-lg">
+            <p class="text-aceh-muted text-sm sm:text-lg">
               Konsultasikan rencana perjalanan serta aturan adab secara instan
               bersama Asisten AI JakAceh, atau pesan pemandu lokal terlatih
               untuk menemani eksplorasi Anda.
@@ -2400,7 +2765,7 @@
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div
-              class="lg:col-span-5 bg-white rounded-[2rem] border-2 border-aceh-gold/45 shadow-float overflow-hidden flex flex-col h-[600px]"
+              class="lg:col-span-5 bg-white rounded-[2rem] border-2 border-aceh-gold/45 shadow-float overflow-hidden flex flex-col h-[520px] sm:h-[600px]"
             >
               <div
                 class="bg-gradient-to-r from-aceh-maroonDark via-aceh-maroon to-aceh-bronze p-5 text-white flex items-center justify-between"
@@ -2428,7 +2793,7 @@
                 <button
                   type="button"
                   onclick="resetAIChat()"
-                  class="text-xs bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-full transition font-bold"
+                  class="text-xs bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-full transition font-bold cursor-pointer"
                 >
                   Reset
                 </button>
@@ -2436,7 +2801,7 @@
 
               <div
                 id="aiChatMessages"
-                class="flex-1 p-5 overflow-y-auto space-y-4 bg-aceh-ivory/70"
+                class="flex-1 p-4 sm:p-5 overflow-y-auto space-y-4 bg-aceh-ivory/70"
               ></div>
               <div
                 id="aiQuickPrompts"
@@ -2445,19 +2810,19 @@
 
               <form
                 onsubmit="handleAIChatSubmit(event)"
-                class="p-4 bg-white border-t border-aceh-gold/30 flex items-center gap-2"
+                class="p-3.5 sm:p-4 bg-white border-t border-aceh-gold/30 flex items-center gap-2"
               >
                 <input
                   id="aiUserInput"
                   type="text"
                   placeholder="Tulis pertanyaan tentang adab atau rute..."
-                  class="flex-1 bg-aceh-ivory text-sm text-aceh-ink px-4 py-3 rounded-full border border-aceh-gold/35 focus:outline-none focus:ring-2 focus:ring-aceh-maroon/30"
+                  class="flex-1 bg-aceh-ivory text-xs sm:text-sm text-aceh-ink px-4 py-2.5 sm:py-3 rounded-full border border-aceh-gold/35 focus:outline-none focus:ring-2 focus:ring-aceh-maroon/30"
                 />
                 <button
                   id="aiSendBtn"
                   type="submit"
                   aria-label="Kirim"
-                  class="w-11 h-11 rounded-full bg-aceh-maroon hover:bg-aceh-maroonDark text-aceh-goldLight flex items-center justify-center shrink-0 shadow-sm transition"
+                  class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-aceh-maroon hover:bg-aceh-maroonDark text-aceh-goldLight flex items-center justify-center shrink-0 shadow-sm transition cursor-pointer"
                 >
                   <svg class="w-4 h-4"><use href="#ico-send" /></svg>
                 </button>
@@ -2469,7 +2834,9 @@
                 class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white p-5 rounded-3xl border border-aceh-gold/35 shadow-soft"
               >
                 <div>
-                  <h3 class="font-display font-bold text-xl text-aceh-ink">
+                  <h3
+                    class="font-display font-bold text-lg sm:text-xl text-aceh-ink"
+                  >
                     Pemandu Lokal Terlatih &amp; Bersertifikat
                   </h3>
                   <p class="text-xs sm:text-sm text-aceh-muted">
@@ -2478,7 +2845,7 @@
                   </p>
                 </div>
                 <span
-                  class="inline-flex items-center gap-1.5 text-xs font-bold text-aceh-maroon bg-aceh-maroonSoft border border-aceh-maroon/20 px-3.5 py-1.5 rounded-full shrink-0"
+                  class="inline-flex items-center gap-1.5 text-xs font-bold text-aceh-maroon bg-aceh-maroonSoft border border-aceh-maroon/20 px-3.5 py-1.5 rounded-full shrink-0 self-start sm:self-auto"
                 >
                   <svg class="w-3.5 h-3.5"><use href="#ico-shield" /></svg>
                   <span>100% Terverifikasi</span>
@@ -2506,6 +2873,11 @@
           <div class="lg:col-span-5">
             <a
               href="#beranda"
+              onclick="
+                exitAdminViewIfOpen();
+                navigateToView('beranda');
+                return false;
+              "
               translate="no"
               class="inline-block mb-4 group"
               aria-label="JakAceh Footer Logo"
@@ -2544,35 +2916,62 @@
             </h4>
             <ul class="space-y-2.5 text-sm text-stone-300">
               <li>
-                <a href="#beranda" class="hover:text-aceh-goldLight transition"
+                <a
+                  href="#beranda"
+                  onclick="
+                    exitAdminViewIfOpen();
+                    navigateToView('beranda');
+                    return false;
+                  "
+                  class="hover:text-red-400 transition"
                   >Beranda</a
                 >
               </li>
               <li>
                 <a
                   href="#kenali-aceh"
-                  class="hover:text-aceh-goldLight transition"
+                  onclick="
+                    exitAdminViewIfOpen();
+                    navigateToView('kenali-aceh');
+                    return false;
+                  "
+                  class="hover:text-red-400 transition"
                   >Kenali Aceh</a
                 >
               </li>
               <li>
                 <a
                   href="#panduan-adab"
-                  class="hover:text-aceh-goldLight transition"
+                  onclick="
+                    exitAdminViewIfOpen();
+                    navigateToView('panduan-adab');
+                    return false;
+                  "
+                  class="hover:text-red-400 transition"
                   >Panduan Adab</a
                 >
               </li>
               <li>
                 <a
                   href="#jelajah-peta"
-                  class="hover:text-aceh-goldLight transition"
+                  onclick="
+                    exitAdminViewIfOpen();
+                    navigateToView('jelajah-peta');
+                    return false;
+                  "
+                  class="hover:text-red-400 transition"
                   >Jelajah Peta</a
                 >
               </li>
               <li>
                 <a
                   href="#cerita-warga"
-                  class="hover:text-aceh-goldLight transition"
+                  onclick="
+                    exitAdminViewIfOpen();
+                    navigateToView('cerita-warga');
+                    return false;
+                  "
+                  class="hover:text-red-400 transition"
                   >Cerita Warga</a
                 >
               </li>
@@ -2590,7 +2989,7 @@
                 <button
                   type="button"
                   onclick="quickFilterCategory('Wisata Religi')"
-                  class="hover:text-aceh-goldLight transition text-left"
+                  class="hover:text-red-400 transition text-left cursor-pointer"
                 >
                   Wisata Religi
                 </button>
@@ -2599,7 +2998,7 @@
                 <button
                   type="button"
                   onclick="quickFilterCategory('Wisata Kuliner')"
-                  class="hover:text-aceh-goldLight transition text-left"
+                  class="hover:text-red-400 transition text-left cursor-pointer"
                 >
                   Wisata Kuliner
                 </button>
@@ -2608,7 +3007,7 @@
                 <button
                   type="button"
                   onclick="quickFilterCategory('Wisata Alam')"
-                  class="hover:text-aceh-goldLight transition text-left"
+                  class="hover:text-red-400 transition text-left cursor-pointer"
                 >
                   Wisata Alam
                 </button>
@@ -2617,7 +3016,7 @@
                 <button
                   type="button"
                   onclick="quickFilterCategory('Wisata Sejarah')"
-                  class="hover:text-aceh-goldLight transition text-left"
+                  class="hover:text-red-400 transition text-left cursor-pointer"
                 >
                   Wisata Sejarah
                 </button>
@@ -2626,7 +3025,7 @@
                 <button
                   type="button"
                   onclick="quickFilterCategory('Wisata Budaya & Adat')"
-                  class="hover:text-aceh-goldLight transition text-left"
+                  class="hover:text-red-400 transition text-left cursor-pointer"
                 >
                   Budaya &amp; Adat
                 </button>
@@ -2688,7 +3087,7 @@
           <button
             type="button"
             onclick="closeDestinationModal()"
-            class="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/60 hover:bg-aceh-maroon text-white font-bold flex items-center justify-center transition"
+            class="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/60 hover:bg-aceh-maroon text-white font-bold flex items-center justify-center transition cursor-pointer"
           >
             ✕
           </button>
@@ -2769,14 +3168,14 @@
             <button
               id="modalBookGuideBtn"
               type="button"
-              class="flex-1 bg-aceh-maroon hover:bg-aceh-maroonDark text-white font-bold text-sm py-3.5 px-6 rounded-full transition shadow-md border border-aceh-gold/50"
+              class="flex-1 bg-aceh-maroon hover:bg-aceh-maroonDark text-white font-bold text-sm py-3.5 px-6 rounded-full transition shadow-md border border-aceh-gold/50 cursor-pointer"
             >
               <span>Pesan Pemandu</span>
             </button>
             <button
               type="button"
               onclick="closeDestinationModal()"
-              class="px-6 py-3.5 rounded-full border border-stone-300 text-aceh-ink font-semibold text-sm hover:bg-stone-100 transition"
+              class="px-6 py-3.5 rounded-full border border-stone-300 text-aceh-ink font-semibold text-sm hover:bg-stone-100 transition cursor-pointer"
             >
               Tutup
             </button>
@@ -2804,7 +3203,7 @@
           <button
             type="button"
             onclick="closeBookingModal()"
-            class="w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 text-aceh-ink font-bold flex items-center justify-center"
+            class="w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 text-aceh-ink font-bold flex items-center justify-center cursor-pointer"
           >
             ✕
           </button>
@@ -2888,7 +3287,7 @@
           </div>
           <button
             type="submit"
-            class="w-full bg-aceh-maroon hover:bg-aceh-maroonDark text-white font-display font-bold text-sm py-3.5 rounded-full shadow-md transition border border-aceh-gold/50"
+            class="w-full bg-aceh-maroon hover:bg-aceh-maroonDark text-white font-display font-bold text-sm py-3.5 rounded-full shadow-md transition border border-aceh-gold/50 cursor-pointer"
           >
             Konfirmasi Pemesanan Pemandu
           </button>
@@ -2913,7 +3312,7 @@
           <button
             type="button"
             onclick="closeVideoModal()"
-            class="w-8 h-8 rounded-full bg-white/10 hover:bg-aceh-maroon font-bold flex items-center justify-center"
+            class="w-8 h-8 rounded-full bg-white/10 hover:bg-aceh-maroon font-bold flex items-center justify-center cursor-pointer"
           >
             ✕
           </button>
@@ -2964,7 +3363,7 @@
           <button
             type="button"
             onclick="closeLoginModal()"
-            class="w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 text-aceh-ink font-bold flex items-center justify-center"
+            class="w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 text-aceh-ink font-bold flex items-center justify-center cursor-pointer"
           >
             ✕
           </button>
@@ -2990,14 +3389,14 @@
             <button
               type="button"
               onclick="quickDemoLogin('admin')"
-              class="bg-aceh-maroon hover:bg-aceh-maroonDark text-white text-xs font-bold py-2.5 px-3 rounded-xl transition shadow-sm border border-aceh-gold/40"
+              class="bg-aceh-maroon hover:bg-aceh-maroonDark text-white text-xs font-bold py-2.5 px-3 rounded-xl transition shadow-sm border border-aceh-gold/40 cursor-pointer"
             >
               <span>Demo Admin</span>
             </button>
             <button
               type="button"
               onclick="quickDemoLogin('wisatawan')"
-              class="bg-aceh-gold hover:bg-amber-400 text-aceh-ink text-xs font-bold py-2.5 px-3 rounded-xl transition shadow-sm"
+              class="bg-aceh-gold hover:bg-amber-400 text-aceh-ink text-xs font-bold py-2.5 px-3 rounded-xl transition shadow-sm cursor-pointer"
             >
               <span>Demo Wisatawan</span>
             </button>
@@ -3049,7 +3448,7 @@
           </div>
           <button
             type="submit"
-            class="w-full bg-gradient-to-r from-aceh-maroon to-aceh-maroonDark hover:brightness-110 text-white font-display font-bold text-sm py-3.5 rounded-full shadow-md transition border border-aceh-gold/50"
+            class="w-full bg-gradient-to-r from-aceh-maroon to-aceh-maroonDark hover:brightness-110 text-white font-display font-bold text-sm py-3.5 rounded-full shadow-md transition border border-aceh-gold/50 cursor-pointer"
           >
             Masuk Sekarang
           </button>
@@ -3057,7 +3456,6 @@
       </div>
     </div>
 
-    <!-- Logika Aplikasi JakAceh -->
     <script>
       const supportedLanguages = [
         { code: "id", label: "ID", name: "Bahasa Indonesia", dir: "ltr" },
@@ -3240,11 +3638,11 @@
             "Wajib berpakaian menutup aurat (tersedia peminjaman jubah/hijab gratis di pos masuk), melepas alas kaki di batas suci, dan tidak berisik saat waktu shalat.",
           desc: "Ikon kebanggaan masyarakat Aceh berarsitektur Mughal dengan tujuh kubah megah dan 12 payung elektrik ala Masjid Nabawi yang menjadi saksi sejarah sejak era Kesultanan Aceh.",
           image:
-            "https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&w=900&q=80",
+            "https://www.indonesia.travel/contentassets/4bfdf8e9aec1451d9000ef7915780f73/islamic-attraction-aceh-2.jpeg",
         },
         {
           id: 2,
-          name: "Pantai Iboih & Pulau Rubiah",
+          name: "Pantai Iboih",
           kabupaten: "Sabang",
           pillar: "Wisata Alam",
           lat: 5.8755,
@@ -3264,7 +3662,7 @@
             "Gunakan pakaian renang yang sopan dan tidak terbuka berlebihan di area pantai umum; jaga kelestarian terumbu karang Pulau Rubiah.",
           desc: "Gerbang taman laut Pulau Rubiah dengan air sejernih kristal, terumbu karang warna-warni, dan hutan lindung tropis di ujung barat Indonesia.",
           image:
-            "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80",
+            "https://my.safariwisata.co.id/wp-content/uploads/2021/03/Day-1.jpg",
         },
         {
           id: 3,
@@ -3288,11 +3686,11 @@
             "Jaga suasana khidmat dan hormati ruang Sumur Doa yang berisi ribuan nama korban bencana Tsunami 2004.",
           desc: "Karya arsitek Ridwan Kamil yang memadukan struktur Rumoh Aceh dan gelombang laut sebagai pusat edukasi kebencanaan serta monumen ketangguhan rakyat Aceh.",
           image:
-            "https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=900&q=80",
+            "https://img.okezone.com/content/2023/12/09/408/2935553/jelajahi-museum-tsunami-aceh-bangunan-emosional-pengingat-tragedi-yang-renggut-ratusan-ribu-nyawa-zfgZgb85vZ.JPG",
         },
         {
           id: 4,
-          name: "Danau Laut Tawar & Pantan Terong",
+          name: "Danau Laut Tawar",
           kabupaten: "Aceh Tengah",
           pillar: "Wisata Alam",
           lat: 4.6248,
@@ -3312,11 +3710,11 @@
             "Suhu pegunungan cukup dingin (16–20°C), kenakan jaket sopan dan ikuti arahan warga lokal saat berada di tepian danau adat.",
           desc: "Danau tektonik luas di jantung dataran tinggi Gayo yang dikelilingi perbukitan pinus serta perkebunan kopi Arabika terbaik dunia.",
           image:
-            "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80",
+            "https://yopiefranz.com/wp-content/uploads/2017/06/danau-laut-tawar-tempat-wisata-di-aceh-tengah-yopie-pangkey-1.jpg",
         },
         {
           id: 5,
-          name: "Warung Kopi Solong & Mie Razali",
+          name: "Warung Kopi Solong",
           kabupaten: "Banda Aceh",
           pillar: "Wisata Kuliner",
           lat: 5.5521,
@@ -3336,12 +3734,12 @@
             "Warung kopi di Aceh adalah ruang sosial lintas usia. Nikmati kopi dengan santai dan hindari pembicaraan yang menyinggung SARA.",
           desc: "Legenda kuliner Banda Aceh sejak era 1960–1970an. Padukan kenikmatan kopi Sanger Ulee Kareng dengan seporsi Mie Aceh kepiting kaya rempah.",
           image:
-            "https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=900&q=80",
+            "https://img.antarafoto.com/cache/1200x799/2023/10/09/warung-kopi-solong-legendaris-di-aceh-18hn6-dom.jpg",
         },
         {
           id: 6,
           name: "Rumah Cut Nyak Dhien",
-          kabupaten: "Aceh Besar",
+          kabupaten: "Banda Aceh",
           pillar: "Wisata Sejarah",
           lat: 5.5342,
           lng: 95.2661,
@@ -3360,13 +3758,13 @@
             "Ucapkan salam saat menaiki tangga Rumoh Aceh dan minta izin sebelum memotret koleksi artefak sejarah di dalam rumah.",
           desc: "Replika kediaman pahlawan nasional Cut Nyak Dhien yang dibangun persis di atas tapak aslinya, dikelilingi sentra oleh-oleh khas Lampisang.",
           image:
-            "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=900&q=80",
+            "https://indonesiakaya.com/wp-content/uploads/2020/10/Rumah_ini_menjadi_saksi_sejarah_perjuangan_Cut_Nyak_Dhien_dan_Teuku_Umar_melawan_Hindia_Belanda.jpg",
         },
         {
           id: 7,
-          name: "Pantai Lhoknga & Masjid Rahmatullah",
+          name: "Pantai Lhoknga",
           kabupaten: "Aceh Besar",
-          pillar: "Wisata Religi",
+          pillar: "Wisata Alam",
           lat: 5.4839,
           lng: 95.2392,
           svgX: 112,
@@ -3374,40 +3772,29 @@
           cost: "Rp 5.000",
           access:
             "20 menit arah barat daya dari pusat Kota Banda Aceh via Jl. Banda Aceh–Meulaboh",
-          facilities: [
-            "Masjid Bersejarah",
-            "Gazebo Pantai",
-            "Kuliner Ikan Bakar",
-            "Area Parkir",
-          ],
-          etiquette:
-            "Masjid Rahmatullah berdiri kokoh saat Tsunami 2004. Jaga kesopanan berpakaian saat berpindah dari area pantai ke pelataran masjid.",
-          desc: "Perpaduan wisata bahari berpasir putih dengan wisata religi di Masjid Rahmatullah Lampuuk yang tetap berdiri tegak diterjang gelombang Tsunami.",
+          facilities: ["Gazebo Pantai", "Kuliner Ikan Bakar", "Area Parkir"],
+          etiquette: "Jaga kesopanan berpakaian saat berada di area pantai.",
+          desc: "Wisata bahari dengan pemandangan yang eksotis dan menawan, berpadu dengan air laut yang jernih berwarna biru kehijauan. Pemandangan semakin lengkap dengan adanya pepohonan rindang di kawasan pantai ini.",
           image:
             "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80",
         },
         {
           id: 8,
-          name: "Desa Adat & Sanggar Tari Saman",
-          kabupaten: "Gayo Lues",
+          name: "Museum Aceh",
+          kabupaten: "Banda Aceh",
           pillar: "Wisata Budaya & Adat",
-          lat: 3.9875,
-          lng: 97.3412,
+          lat: 5.5542,
+          lng: 95.3215,
           svgX: 485,
           svgY: 255,
-          cost: "Rp 20.000 (Kontribusi sanggar)",
-          access:
-            "Blangkejeren, dapat diakses via penerbangan perintis dari Banda Aceh atau jalur darat Takengon",
-          facilities: [
-            "Balai Pertunjukan Adat",
-            "Homestay Warga",
-            "Galeri Kerawang Gayo",
-          ],
+          cost: "Rp 5.000",
+          access: "Berada di Jl. Sultan Alaiddin Mahmudsyah No.12",
+          facilities: ["Koleksi Artefak Budaya"],
           etiquette:
-            "Duduk dengan tertib saat menyaksikan pertunjukan Saman; sambut syair sapaan Syeh dengan senyuman hangat.",
-          desc: "Menyaksikan langsung latihan dan pertunjukan Tari Saman di tanah kelahirannya, lengkap dengan workshop motif bordir Kerawang Gayo.",
+            "Bersikap sopan, tidak menyentuh artefak, dan mengikuti arahan pemandu museum.",
+          desc: "Museum yang mempresentasikan koleksi artefak budaya Aceh secara lengkap dan menarik.",
           image:
-            "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80",
+            "https://museum.kemenbud.go.id/storage/assets/images/museums/545/2023-12-08_636.jpg",
         },
         {
           id: 9,
@@ -3430,7 +3817,7 @@
             "Berpakaian sopan, melepas alas kaki di area makam, dan menjaga ketenangan selama berziarah.",
           desc: "Situs peristirahatan terakhir pahlawan nasional Teuku Umar Johan Pahlawan yang gugur dalam pertempuran heroik di pesisir Meulaboh.",
           image:
-            "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=900&q=80",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKsxPN-DTxR3RVQ7cxPL8nsCwl1Iaf2P_oL9nT2y0lp4lF70b3zt3qQ_o&s=10",
         },
         {
           id: 10,
@@ -3449,7 +3836,7 @@
             "Hormati aturan gampong pulau nelayan, hindari membawa alkohol, dan dukung ekonomi warga dengan membeli hasil laut lokal.",
           desc: "Gugusan 63 pulau tropis perawan dengan laguna biru toska, hamparan pasir putih halus, dan penangkaran penyu hijau alami.",
           image:
-            "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=80",
+            "https://assets.kompas.com/data/photo/2015/05/27/1600100snorkelingg6780x390.jpg",
         },
         {
           id: 11,
@@ -3489,7 +3876,7 @@
             "Minta izin kepada ibu-ibu perajin sebelum merekam video proses menenun secara dekat.",
           desc: "Sentra pelestarian wastra tenun songket Aceh bermotif Pinto Aceh, Bungong Jeumpa, dan Awan Siap dengan pewarnaan benang emas.",
           image:
-            "https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&w=900&q=80",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTUkw_aE9bYRIfLhvZkCTHJspNkyCZgf1uRAPtCWMTzriySPueKcOoFhixy&s=10",
         },
         {
           id: 13,
@@ -3512,11 +3899,11 @@
             "Berpakaian sopan di luar area surfing dan hormati kearifan adat Smong masyarakat Simeulue.",
           desc: "Destinasi selancar kelas dunia dengan ombak konsisten sepanjang tahun serta hidangan lobster segar khas Pulau Simeulue.",
           image:
-            "https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=900&q=80",
+            "https://dialeksis.com/images/web/2023/12/B600123D-BD56-430D-89A9-6DF93072DFD4.jpeg",
         },
         {
           id: 14,
-          name: "Islamic Center & Pantai Ujong Blang",
+          name: "Islamic Center",
           kabupaten: "Lhokseumawe",
           pillar: "Wisata Religi",
           lat: 5.1812,
@@ -3524,27 +3911,29 @@
           svgX: 435,
           svgY: 132,
           cost: "Gratis",
-          access: "Pusat Kota Lhokseumawe, pesisir utara Selat Malaka",
-          facilities: ["Masjid Agung", "Taman Kota", "Kuliner Pesisir"],
+          access: "Pusat Kota Lhokseumawe",
+          facilities: ["Masjid Agung", "Perpustakaan Islam", "Taman Edukasi"],
           etiquette:
             "Jaga kebersihan pelataran masjid dan berpakaian rapi saat berkunjung.",
-          desc: "Landmark arsitektur Islam megah di pesisir utara Aceh yang berdekatan dengan kuliner laut segar Pantai Ujong Blang.",
+          desc: "Pusat kegiatan religius dan edukasi Islam di Lhokseumawe.",
           image:
-            "https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=900&q=80",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGTuD9t20bUcgNXGKR4MVaaeyr339OfASNxHDe5fbxOlNnpJ0j7iaxKSE&s=10",
         },
       ];
 
       const storiesData = [
         {
           id: "wave1",
-          tag: "Gayo Lues",
-          title: "Menjaga Napas Tari Saman di Tanah Gayo",
-          speaker: "Syeh Mahmud • Maestro Sanggar Saman",
+          tag: "Kearifan Budaya Aceh",
+          title:
+            "Rumoh Adat Aceh - Simbol Kearifan Lokal Yang Sarat Nilai Keislaman",
+          speaker: "Rahmat Aulia, S.I.Kom",
           quote:
-            '"Setiap tepukan dada dalam Tari Saman adalah doa persaudaraan. Wisatawan yang datang ke kampung kami selalu kami sambut layaknya saudara kandung."',
+            '"Rumoh Aceh tidak hanya berkaitan dengan bentuk fisik, tetapi juga memuat nilai spiritual, sosial, dan ekologis yang telah lama dijalankan."',
           fullDesc:
-            "Dokumentasi wawancara bersama Syeh Mahmud mengenai filosofi kekompakan Tari Saman, makna syair petuah adat Gayo, serta tata cara penonton berinteraksi dengan para penari.",
+            "Film dokumenter yang mengenalkan kembali budaya Aceh melalui Rumoh Aceh, rumah adat yang menjadi simbol identitas masyarakatnya.",
           img: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80",
+          youtube: "https://youtu.be/49I7tACA-ec?si=KhoaSPoOAdVSu_E-",
         },
         {
           id: "wave2",
@@ -3556,6 +3945,7 @@
           fullDesc:
             "Kisah pemberdayaan perempuan petani kopi di dataran tinggi Tanoh Gayo yang membuka wisata edukasi panen kopi organik dan sangrai tradisional.",
           img: "https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=800&q=80",
+          youtube: "",
         },
         {
           id: "wave3",
@@ -3567,6 +3957,7 @@
           fullDesc:
             "Liputan mendalam mengenai pembuatan cenderamata miniatur Rencong dan Kupiah Meukeutop yang menjadi kebanggaan kriya UMKM Aceh Besar.",
           img: "https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&w=800&q=80",
+          youtube: "",
         },
       ];
 
@@ -3640,6 +4031,15 @@
         },
       ];
 
+      const navSectionIds = [
+        "beranda",
+        "kenali-aceh",
+        "panduan-adab",
+        "jelajah-peta",
+        "cerita-warga",
+        "pemandu-ai",
+      ];
+
       let currentLang = "id";
       let isDarkMode = false;
       let currentKenaliTab = "sejarah";
@@ -3661,7 +4061,83 @@
       let gtActive = false;
       let gtTries = 0;
 
-      // Fallback logo jika file lokal tidak ditemukan
+      // Penanda Menu Aktif & Animasi Membal
+      function setActiveNavItem(sectionId) {
+        if (!navSectionIds.includes(sectionId)) return;
+
+        document
+          .querySelectorAll(".pill-navbar nav a.nav-item-uniform")
+          .forEach((link) => {
+            const hrefId = (link.getAttribute("href") || "").replace("#", "");
+            const shouldBeActive = hrefId === sectionId;
+            const wasActive = link.classList.contains("is-active");
+            link.classList.toggle("is-active", shouldBeActive);
+            if (shouldBeActive && !wasActive) {
+              link.style.animation = "none";
+              void link.offsetWidth;
+              link.style.animation = "";
+            }
+          });
+
+        document
+          .querySelectorAll("#mobileMenu a.mobile-item-uniform")
+          .forEach((link) => {
+            const hrefId = (link.getAttribute("href") || "").replace("#", "");
+            link.classList.toggle("is-active", hrefId === sectionId);
+          });
+      }
+
+      function updateActiveNavByScroll() {
+        if (isAdminDashboardOpen) return;
+        const scrollPos = window.scrollY + 180;
+        let currentId = navSectionIds[0];
+
+        navSectionIds.forEach((id) => {
+          const sec = document.getElementById(id);
+          if (sec && sec.offsetTop <= scrollPos) {
+            currentId = id;
+          }
+        });
+
+        setActiveNavItem(currentId);
+      }
+
+      window.addEventListener("scroll", updateActiveNavByScroll, {
+        passive: true,
+      });
+
+      // Animasi gelembung saat berpindah tampilan
+      function playBubbleTransition(el) {
+        if (!el) return;
+        if (
+          window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+          return;
+        }
+        el.classList.remove("view-bubble-swap");
+        void el.offsetWidth;
+        el.classList.add("view-bubble-swap");
+        clearTimeout(el.__bubbleTimer);
+        el.__bubbleTimer = setTimeout(() => {
+          el.classList.remove("view-bubble-swap");
+        }, 680);
+      }
+
+      function navigateToView(targetId) {
+        const mappedId = targetId === "peta" ? "jelajah-peta" : targetId;
+        const targetEl = document.getElementById(targetId);
+        if (!targetEl) return;
+        setActiveNavItem(mappedId);
+        playBubbleTransition(targetEl);
+        targetEl.scrollIntoView({ behavior: "smooth" });
+        if (targetId === "peta" || targetId === "jelajah-peta") {
+          setTimeout(() => {
+            if (!useVectorFallbackMap && acehMap) acehMap.invalidateSize();
+          }, 300);
+        }
+      }
+
       function handleLogoFallback(imgEl, fallbackId) {
         try {
           const list = JSON.parse(imgEl.getAttribute("data-fallbacks") || "[]");
@@ -3680,7 +4156,6 @@
         }
       }
 
-      // Mode Gelap / Terang
       function applyDarkMode(enabled, notify = false) {
         isDarkMode = Boolean(enabled);
         document.body.classList.toggle("dark-mode", isDarkMode);
@@ -3700,7 +4175,6 @@
         applyDarkMode(!isDarkMode, true);
       }
 
-      // Notifikasi Toast
       function showToast(msg) {
         const toast = document.getElementById("toastNotification");
         const textEl = document.getElementById("toastMessage");
@@ -3713,7 +4187,6 @@
         }, 3000);
       }
 
-      // Integrasi Google Translate Widget
       window.googleTranslateElementInit = function () {
         new google.translate.TranslateElement(
           {
@@ -3768,10 +4241,10 @@
         }
       }
 
-      // Inisialisasi Halaman Saat Dimuat
       document.addEventListener("DOMContentLoaded", () => {
         try {
           loadSavedState();
+          setActiveNavItem("beranda");
           renderLanguageSelectors();
           renderHeroFeaturedThreeCards();
           switchKenaliTab(currentKenaliTab);
@@ -3783,6 +4256,7 @@
           renderAIQuickPrompts();
           resetAIChat();
           initScrollNavbarEffect();
+          updateActiveNavByScroll();
           initMapWithResilientFallback();
           initGoogleTranslateWidget();
           if (currentLang !== "id") {
@@ -3869,7 +4343,7 @@
           .map(
             (lang) => `
               <button type="button" onclick="applyLanguage('${lang.code}', true)"
-                      class="w-full text-left rtl:text-right px-3.5 py-2 text-xs font-medium hover:bg-aceh-maroonSoft flex items-center justify-between transition ${currentLang === lang.code ? "bg-aceh-maroonSoft text-aceh-maroon font-bold" : "text-aceh-ink"}">
+                      class="w-full text-left rtl:text-right px-3.5 py-2 text-xs font-medium hover:bg-aceh-maroonSoft flex items-center justify-between transition cursor-pointer ${currentLang === lang.code ? "bg-aceh-maroonSoft text-aceh-maroon font-bold" : "text-aceh-ink"}">
                 <span translate="no">${lang.name}</span>
                 <span translate="no" class="text-[10px] font-mono uppercase text-aceh-muted">${lang.label}</span>
               </button>
@@ -3881,7 +4355,7 @@
           .map(
             (lang) => `
               <button type="button" onclick="applyLanguage('${lang.code}', true); closeMobileMenu();"
-                      class="px-3 py-2 rounded-xl text-xs font-semibold border flex items-center justify-between gap-2 transition ${currentLang === lang.code ? "bg-aceh-maroon text-white border-aceh-maroon" : "bg-aceh-ivory text-aceh-ink border-aceh-gold/30"}">
+                      class="px-3 py-2 rounded-xl text-xs font-semibold border flex items-center justify-between gap-2 transition cursor-pointer ${currentLang === lang.code ? "bg-aceh-maroon text-white border-aceh-maroon" : "bg-aceh-ivory text-aceh-ink border-aceh-gold/30"}">
                 <span translate="no" class="truncate">${lang.name}</span>
                 <span translate="no" class="text-[10px] font-mono uppercase opacity-75">${lang.label}</span>
               </button>
@@ -3897,8 +4371,10 @@
         const bar = document.getElementById("quickSearchBar");
         if (!bar) return;
         bar.classList.toggle("hidden");
-        if (!bar.classList.contains("hidden"))
+        if (!bar.classList.contains("hidden")) {
+          playBubbleTransition(bar);
           document.getElementById("heroKabupaten")?.focus();
+        }
       }
 
       function toggleHeroBookmark() {
@@ -3917,12 +4393,14 @@
 
       function openStoryAudioModal() {
         const firstStory = storiesData[0];
-        if (firstStory)
+        if (firstStory) {
           openVideoPreview(
             firstStory.title,
             firstStory.speaker,
             firstStory.fullDesc,
+            firstStory.youtube || "",
           );
+        }
       }
 
       function renderHeroFeaturedThreeCards() {
@@ -3949,21 +4427,24 @@
           .join("");
       }
 
+      function toggleMobileMenu() {
+        const menu = document.getElementById("mobileMenu");
+        if (!menu) return;
+        menu.classList.toggle("hidden");
+        if (!menu.classList.contains("hidden")) playBubbleTransition(menu);
+      }
+
       function closeMobileMenu() {
         document.getElementById("mobileMenu")?.classList.add("hidden");
       }
-      function scrollToSection(id) {
-        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-      }
 
-      // Tab Kenali Aceh
       function switchKenaliTab(tabKey) {
         currentKenaliTab = tabKey;
         document.querySelectorAll(".kenali-tab-btn").forEach((btn) => {
           btn.className =
             btn.dataset.tab === tabKey
-              ? "kenali-tab-btn inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-bold transition-all bg-aceh-maroon text-white shadow-md border border-aceh-gold/50"
-              : "kenali-tab-btn inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-bold transition-all bg-white text-aceh-muted hover:bg-aceh-maroonSoft border border-aceh-gold/30";
+              ? "kenali-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-bold transition-all bg-aceh-maroon text-white shadow-md border border-aceh-gold/50 cursor-pointer"
+              : "kenali-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-bold transition-all bg-white text-aceh-muted hover:bg-aceh-maroonSoft border border-aceh-gold/30 cursor-pointer";
         });
 
         const container = document.getElementById("kenaliContentArea");
@@ -3984,7 +4465,7 @@
                       <div>
                         <div class="flex items-center justify-between gap-2 mb-2">
                           <span translate="no" class="text-[11px] font-mono text-aceh-bronze bg-amber-50 px-2.5 py-0.5 rounded-full border border-aceh-gold/30" dir="ltr">/${item.pengucapan}/</span>
-                          <button type="button" onclick="copyPhrase('${item.aceh}')" class="inline-flex items-center gap-1 text-aceh-muted hover:text-aceh-maroon text-xs font-bold px-2 py-0.5 rounded bg-white border border-stone-200">
+                          <button type="button" onclick="copyPhrase('${item.aceh}')" class="inline-flex items-center gap-1 text-aceh-muted hover:text-aceh-maroon text-xs font-bold px-2 py-0.5 rounded bg-white border border-stone-200 cursor-pointer">
                             <svg class="w-3 h-3"><use href="#ico-copy"/></svg>
                             <span>Salin</span>
                           </button>
@@ -3992,7 +4473,7 @@
                         <h4 translate="no" class="font-display font-bold text-lg text-aceh-maroon mb-1" dir="ltr">"${item.aceh}"</h4>
                         <p class="text-xs text-aceh-ink font-normal leading-relaxed">${item.arti}</p>
                       </div>
-                      <button type="button" onclick="simulateSpeech('${item.aceh}', '${item.pengucapan}')" class="mt-4 text-xs font-bold text-aceh-bronze hover:text-aceh-maroon inline-flex items-center gap-1.5">
+                      <button type="button" onclick="simulateSpeech('${item.aceh}', '${item.pengucapan}')" class="mt-4 text-xs font-bold text-aceh-bronze hover:text-aceh-maroon inline-flex items-center gap-1.5 cursor-pointer">
                         <svg class="w-3.5 h-3.5"><use href="#ico-volume"/></svg>
                         <span>Dengarkan Pelafalan</span>
                       </button>
@@ -4030,6 +4511,7 @@
             </div>
           `;
         }
+        playBubbleTransition(container);
       }
 
       function copyPhrase(text) {
@@ -4061,7 +4543,6 @@
         showToast(`"${phrase}" (${phonetic})`);
       }
 
-      // Checklist Panduan Adab
       function renderChecklist() {
         const container = document.getElementById("etiquetteChecklist");
         if (!container) return;
@@ -4069,7 +4550,7 @@
           .map((item) => {
             const isChecked = checkedItems.has(item.id);
             return `
-              <button type="button" onclick="toggleChecklistItem('${item.id}')" class="text-left rtl:text-right p-4 rounded-2xl border transition-all flex items-start gap-3 ${isChecked ? "bg-white text-aceh-ink border-aceh-gold shadow-md" : "bg-white/10 hover:bg-white/15 text-white border-aceh-gold/30"}">
+              <button type="button" onclick="toggleChecklistItem('${item.id}')" class="text-left rtl:text-right p-4 rounded-2xl border transition-all flex items-start gap-3 cursor-pointer ${isChecked ? "bg-white text-aceh-ink border-aceh-gold shadow-md" : "bg-white/10 hover:bg-white/15 text-white border-aceh-gold/30"}">
                 <div class="w-5 h-5 rounded-md flex items-center justify-center shrink-0 mt-0.5 ${isChecked ? "bg-aceh-maroon text-aceh-goldLight" : "border border-aceh-gold/60"}">${isChecked ? '<svg class="w-3.5 h-3.5"><use href="#ico-check"/></svg>' : ""}</div>
                 <span class="text-xs sm:text-sm font-normal leading-snug ${isChecked ? "line-through text-stone-500" : ""}">${item.text}</span>
               </button>
@@ -4097,7 +4578,6 @@
         renderChecklist();
       }
 
-      // Filter & Katalog Destinasi
       function executeHeroSearch() {
         currentKabupaten = document.getElementById("heroKabupaten").value;
         currentPillar = document.getElementById("heroKategori").value;
@@ -4107,7 +4587,7 @@
         updatePillarButtonsUI();
         renderRegencyChips();
         renderDestinations();
-        scrollToSection("jelajah-peta");
+        navigateToView("jelajah-peta");
       }
 
       function quickFilterCategory(category) {
@@ -4119,7 +4599,7 @@
         updatePillarButtonsUI();
         renderRegencyChips();
         renderDestinations();
-        scrollToSection("jelajah-peta");
+        navigateToView("jelajah-peta");
       }
 
       function setPillarFilter(pillar) {
@@ -4127,6 +4607,7 @@
         document.getElementById("heroKategori").value = pillar;
         updatePillarButtonsUI();
         renderDestinations();
+        playBubbleTransition(document.getElementById("destinationsGrid"));
       }
 
       function syncAndFilterDestinations() {
@@ -4136,6 +4617,7 @@
         document.getElementById("heroKabupaten").value = currentKabupaten;
         renderRegencyChips();
         renderDestinations();
+        playBubbleTransition(document.getElementById("destinationsGrid"));
       }
 
       function selectRegencyChip(kab) {
@@ -4144,6 +4626,7 @@
         document.getElementById("heroKabupaten").value = kab;
         renderRegencyChips();
         renderDestinations();
+        playBubbleTransition(document.getElementById("destinationsGrid"));
       }
 
       function resetDestinationFilters() {
@@ -4155,14 +4638,15 @@
         updatePillarButtonsUI();
         renderRegencyChips();
         renderDestinations();
+        playBubbleTransition(document.getElementById("destinationsGrid"));
       }
 
       function updatePillarButtonsUI() {
         document.querySelectorAll(".pillar-btn").forEach((btn) => {
           btn.className =
             btn.dataset.pillar === currentPillar
-              ? "pillar-btn shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold bg-aceh-maroon text-white shadow-sm transition border border-aceh-gold/50"
-              : "pillar-btn shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold bg-white text-aceh-muted border border-aceh-gold/30 hover:bg-aceh-maroonSoft transition";
+              ? "pillar-btn shrink-0 inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-aceh-maroon text-white shadow-sm transition border border-aceh-gold/50 cursor-pointer"
+              : "pillar-btn shrink-0 inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-aceh-muted border border-aceh-gold/30 hover:bg-aceh-maroonSoft transition cursor-pointer";
         });
       }
 
@@ -4185,7 +4669,7 @@
         container.innerHTML = regencies
           .map(
             (kab) => `
-              <button type="button" onclick="selectRegencyChip('${kab}')" class="text-xs font-bold px-3.5 py-1.5 rounded-full transition ${currentKabupaten === kab ? "bg-aceh-gold text-aceh-ink shadow-sm" : "bg-aceh-ivory text-aceh-muted border border-aceh-gold/25 hover:bg-aceh-maroonSoft"}">
+              <button type="button" onclick="selectRegencyChip('${kab}')" class="text-xs font-bold px-3.5 py-1.5 rounded-full transition cursor-pointer ${currentKabupaten === kab ? "bg-aceh-gold text-aceh-ink shadow-sm" : "bg-aceh-ivory text-aceh-muted border border-aceh-gold/25 hover:bg-aceh-maroonSoft"}">
                 ${kab === "Semua" ? "Semua Kabupaten" : kab}
               </button>
             `,
@@ -4226,13 +4710,13 @@
             (dest) => `
               <article class="bg-white rounded-[1.75rem] border border-aceh-gold/35 shadow-soft hover:shadow-gold transition-all duration-300 overflow-hidden flex flex-col justify-between group">
                 <div>
-                  <div class="relative h-56 overflow-hidden bg-aceh-maroon">
+                  <div class="relative h-52 sm:h-56 overflow-hidden bg-aceh-maroon">
                     <img src="${dest.image}" onerror="this.onerror=null; this.src='https://placehold.co/800x500/7D0E12/F3D58D?text=${encodeURIComponent(dest.name)}'" alt="${dest.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/15"></div>
                     <span class="absolute top-4 left-4 rtl:left-auto rtl:right-4 bg-white/95 text-aceh-maroon text-xs font-bold px-3 py-1 rounded-full shadow-sm border border-aceh-gold/40">${dest.pillar}</span>
                     <span class="absolute bottom-3.5 left-4 rtl:left-auto rtl:right-4 text-aceh-goldLight text-xs font-bold inline-flex items-center gap-1"><svg class="w-3.5 h-3.5"><use href="#ico-map-pin"/></svg>${dest.kabupaten}</span>
                   </div>
-                  <div class="p-6">
+                  <div class="p-5 sm:p-6">
                     <h3 class="font-display font-bold text-xl text-aceh-ink group-hover:text-aceh-maroon transition-colors mb-2">${dest.name}</h3>
                     <p class="text-aceh-muted text-xs sm:text-sm line-clamp-2 leading-relaxed mb-4">${dest.desc}</p>
                     <div class="space-y-2 text-xs text-aceh-ink bg-aceh-ivory p-3.5 rounded-2xl border border-aceh-gold/25">
@@ -4241,9 +4725,9 @@
                     </div>
                   </div>
                 </div>
-                <div class="px-6 pb-6 pt-1 flex items-center justify-between gap-3">
+                <div class="px-5 sm:px-6 pb-5 sm:pb-6 pt-1 flex items-center justify-between gap-3">
                   <span class="text-[11px] font-bold text-aceh-muted inline-flex items-center gap-1"><svg class="w-3.5 h-3.5 text-aceh-maroon"><use href="#ico-check"/></svg>${dest.facilities.length} Fasilitas</span>
-                  <button type="button" onclick="openDestinationModal(${dest.id})" class="bg-aceh-maroon hover:bg-aceh-maroonDark text-white text-xs font-bold px-4 py-2.5 rounded-full transition shadow-sm border border-aceh-gold/40 inline-flex items-center gap-1"><span>Detail &amp; Rute</span><svg class="w-3.5 h-3.5"><use href="#ico-arrow-right"/></svg></button>
+                  <button type="button" onclick="openDestinationModal(${dest.id})" class="bg-aceh-maroon hover:bg-aceh-maroonDark text-white text-xs font-bold px-4 py-2.5 rounded-full transition shadow-sm border border-aceh-gold/40 inline-flex items-center gap-1 cursor-pointer"><span>Detail &amp; Rute</span><svg class="w-3.5 h-3.5"><use href="#ico-arrow-right"/></svg></button>
                 </div>
               </article>
             `,
@@ -4251,7 +4735,6 @@
           .join("");
       }
 
-      // Modal Detail Destinasi
       function openDestinationModal(id) {
         const dest = destinationsData.find((d) => d.id === id);
         if (!dest) return;
@@ -4286,6 +4769,7 @@
         const modal = document.getElementById("destinationModal");
         modal.classList.remove("hidden");
         modal.classList.add("flex");
+        playBubbleTransition(modal.firstElementChild);
       }
 
       function closeDestinationModal() {
@@ -4294,7 +4778,6 @@
         modal.classList.remove("flex");
       }
 
-      // Render Cerita Warga & Pemandu Lokal
       function renderStories() {
         const grid = document.getElementById("ceritaWargaGrid");
         if (!grid) return;
@@ -4307,7 +4790,7 @@
                     <img src="${story.img}" onerror="this.onerror=null; this.src='https://placehold.co/800x500/7D0E12/F3D58D?text=Cerita+Warga+Aceh'" alt="${story.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/35 to-transparent"></div>
                     <span class="absolute top-4 left-4 rtl:left-auto rtl:right-4 bg-red-600 text-white text-[11px] font-bold px-3 py-1 rounded-full">YouTube</span>
-                    <button type="button" onclick="openVideoPreview('${story.title.replace(/'/g, "\\'")}', '${story.speaker.replace(/'/g, "\\'")}', '${story.fullDesc.replace(/'/g, "\\'")}')" class="absolute inset-0 flex items-center justify-center">
+                    <button type="button" onclick="openVideoPreview('${story.title.replace(/'/g, "\\'")}', '${story.speaker.replace(/'/g, "\\'")}', '${story.fullDesc.replace(/'/g, "\\'")}', '${(story.youtube || "").replace(/'/g, "\\'")}')" class="absolute inset-0 flex items-center justify-center cursor-pointer">
                       <span class="w-14 h-14 rounded-full bg-aceh-gold text-aceh-ink font-bold flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform"><svg class="w-6 h-6"><use href="#ico-play"/></svg></span>
                     </button>
                   </div>
@@ -4319,7 +4802,7 @@
                 </div>
                 <div class="px-6 pb-6">
                   <div class="bg-black/40 border border-aceh-gold/25 rounded-2xl p-3.5 flex items-center justify-between gap-3">
-                    <button type="button" onclick="toggleStoryAudio(this, '${story.id}')" class="w-9 h-9 rounded-full bg-aceh-maroon hover:bg-aceh-gold hover:text-aceh-ink text-white font-bold flex items-center justify-center shrink-0 transition"><svg class="w-4 h-4"><use href="#ico-volume"/></svg></button>
+                    <button type="button" onclick="toggleStoryAudio(this, '${story.id}')" class="w-9 h-9 rounded-full bg-aceh-maroon hover:bg-aceh-gold hover:text-aceh-ink text-white font-bold flex items-center justify-center shrink-0 transition cursor-pointer"><svg class="w-4 h-4"><use href="#ico-volume"/></svg></button>
                     <div class="flex-1 min-w-0">
                       <p class="text-xs font-bold text-white truncate">${story.speaker}</p>
                       <div class="flex items-end gap-1 h-4 mt-1 audio-bars" id="${story.id}">
@@ -4363,7 +4846,7 @@
                     <span class="block text-[10px] uppercase font-bold text-aceh-muted">Tarif Harian</span>
                     <span class="font-display font-bold text-base text-aceh-maroon" dir="ltr">${g.rate}<span class="text-xs font-sans font-normal text-aceh-muted">/hari</span></span>
                   </div>
-                  <button type="button" onclick="openBookingModal('${g.name}', '${g.area}', '${g.rate}/hari')" class="bg-aceh-maroon hover:bg-aceh-maroonDark text-white text-xs font-bold px-4 py-2.5 rounded-full transition shadow-sm border border-aceh-gold/40">Pesan Pemandu</button>
+                  <button type="button" onclick="openBookingModal('${g.name}', '${g.area}', '${g.rate}/hari')" class="bg-aceh-maroon hover:bg-aceh-maroonDark text-white text-xs font-bold px-4 py-2.5 rounded-full transition shadow-sm border border-aceh-gold/40 cursor-pointer">Pesan Pemandu</button>
                 </div>
               </div>
             `,
@@ -4388,21 +4871,61 @@
         }
       }
 
-      function openVideoPreview(title, speaker, desc) {
+      function extractYouTubeId(url) {
+        if (!url) return "";
+        const match = String(url).match(
+          /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/,
+        );
+        return match ? match[1] : "";
+      }
+
+      function openVideoPreview(title, speaker, desc, youtubeUrl = "") {
         document.getElementById("videoModalTitle").textContent = title;
         document.getElementById("videoModalSpeaker").textContent = speaker;
         document.getElementById("videoModalDesc").textContent = desc;
+
         const modal = document.getElementById("videoModal");
+        const playerBox = modal.querySelector(".aspect-video");
+        const videoId = extractYouTubeId(youtubeUrl);
+
+        if (playerBox) {
+          if (videoId) {
+            playerBox.innerHTML = `
+              <iframe
+                src="https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0"
+                title="${escapeHTML(title)}"
+                class="w-full h-full rounded-2xl border-0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            `;
+          } else {
+            playerBox.innerHTML = `
+              <div class="w-16 h-16 rounded-full bg-aceh-gold text-aceh-ink font-bold flex items-center justify-center mb-3 shadow-lg">
+                <svg class="w-7 h-7"><use href="#ico-play" /></svg>
+              </div>
+              <p class="font-display font-bold text-lg mb-1">${escapeHTML(title)}</p>
+              <p class="text-xs text-aceh-goldLight mb-3">${escapeHTML(speaker)}</p>
+              <span class="text-[11px] bg-black/40 px-3 py-1 rounded-full text-amber-100">
+                Belum ada link YouTube pada cerita ini
+              </span>
+            `;
+          }
+        }
+
         modal.classList.remove("hidden");
         modal.classList.add("flex");
+        playBubbleTransition(modal.firstElementChild);
       }
+
       function closeVideoModal() {
         const modal = document.getElementById("videoModal");
+        const playerBox = modal.querySelector(".aspect-video");
+        if (playerBox) playerBox.innerHTML = "";
         modal.classList.add("hidden");
         modal.classList.remove("flex");
       }
 
-      // Asisten AI Lokal
       const quickPrompts = [
         {
           label: "Aturan berpakaian?",
@@ -4415,8 +4938,7 @@
         },
         {
           label: "Etika di Masjid Raya",
-          prompt:
-            "Apa saja etika saat berkunjung ke Masjid Raya Baiturrahman?",
+          prompt: "Apa saja etika saat berkunjung ke Masjid Raya Baiturrahman?",
         },
       ];
 
@@ -4426,7 +4948,7 @@
         container.innerHTML = quickPrompts
           .map(
             (p) =>
-              `<button type="button" onclick="sendQuickPrompt('${p.prompt.replace(/'/g, "\\'")}')" class="shrink-0 text-xs font-semibold bg-aceh-maroonSoft hover:bg-amber-100 text-aceh-maroon px-3 py-1.5 rounded-full border border-aceh-gold/40 transition">${p.label}</button>`,
+              `<button type="button" onclick="sendQuickPrompt('${p.prompt.replace(/'/g, "\\'")}')" class="shrink-0 text-xs font-semibold bg-aceh-maroonSoft hover:bg-amber-100 text-aceh-maroon px-3 py-1.5 rounded-full border border-aceh-gold/40 transition cursor-pointer">${p.label}</button>`,
           )
           .join("");
       }
@@ -4448,11 +4970,11 @@
         const chatBox = document.getElementById("aiChatMessages");
         chatBox.insertAdjacentHTML(
           "beforeend",
-          `<div class="flex items-start justify-end gap-2.5"><div class="bg-aceh-maroon text-white rounded-2xl rounded-tr-none px-4 py-3 text-sm max-w-[82%] shadow-sm border border-aceh-gold/30">${escapeHTML(userText)}</div></div>`,
+          `<div class="flex items-start justify-end gap-2.5 view-bubble-swap"><div class="bg-aceh-maroon text-white rounded-2xl rounded-tr-none px-4 py-3 text-sm max-w-[82%] shadow-sm border border-aceh-gold/30">${escapeHTML(userText)}</div></div>`,
         );
         chatBox.insertAdjacentHTML(
           "beforeend",
-          `<div class="flex items-start gap-3"><div class="w-8 h-8 rounded-xl bg-aceh-maroon text-aceh-goldLight flex items-center justify-center text-xs font-bold shrink-0 mt-1">AI</div><div class="bg-white border border-aceh-gold/30 rounded-2xl rounded-tl-none p-4 text-sm text-aceh-ink shadow-sm leading-relaxed max-w-[88%]">${generateSmartLocalReply(userText)}</div></div>`,
+          `<div class="flex items-start gap-3 view-bubble-swap"><div class="w-8 h-8 rounded-xl bg-aceh-maroon text-aceh-goldLight flex items-center justify-center text-xs font-bold shrink-0 mt-1">AI</div><div class="bg-white border border-aceh-gold/30 rounded-2xl rounded-tl-none p-4 text-sm text-aceh-ink shadow-sm leading-relaxed max-w-[88%]">${generateSmartLocalReply(userText)}</div></div>`,
         );
         chatBox.scrollTop = chatBox.scrollHeight;
       }
@@ -4489,11 +5011,11 @@
       function resetAIChat() {
         const chatBox = document.getElementById("aiChatMessages");
         if (!chatBox) return;
-        chatBox.innerHTML = `<div class="flex items-start gap-3"><div class="w-8 h-8 rounded-xl bg-aceh-maroon text-aceh-goldLight flex items-center justify-center text-xs font-bold shrink-0 mt-1">AI</div><div class="bg-white border border-aceh-gold/30 rounded-2xl rounded-tl-none p-4 text-sm text-aceh-ink shadow-sm leading-relaxed">${generateSmartLocalReply("halo")}</div></div>`;
+        chatBox.innerHTML = `<div class="flex items-start gap-3 view-bubble-swap"><div class="w-8 h-8 rounded-xl bg-aceh-maroon text-aceh-goldLight flex items-center justify-center text-xs font-bold shrink-0 mt-1">AI</div><div class="bg-white border border-aceh-gold/30 rounded-2xl rounded-tl-none p-4 text-sm text-aceh-ink shadow-sm leading-relaxed">${generateSmartLocalReply("halo")}</div></div>`;
       }
 
       function escapeHTML(str) {
-        return str.replace(
+        return String(str).replace(
           /[&<>"']/g,
           (m) =>
             ({
@@ -4506,7 +5028,6 @@
         );
       }
 
-      // Pemesanan Pemandu
       function openBookingModal(name, area, rate) {
         document.getElementById("bookingGuideName").textContent = name;
         document.getElementById("bookingGuideArea").textContent = area;
@@ -4514,6 +5035,7 @@
         const modal = document.getElementById("bookingModal");
         modal.classList.remove("hidden");
         modal.classList.add("flex");
+        playBubbleTransition(modal.firstElementChild);
       }
       function closeBookingModal() {
         const modal = document.getElementById("bookingModal");
@@ -4540,7 +5062,7 @@
         showToast(`Pesanan pemandu ${guideName} tercatat`);
       }
 
-      // Peta Interaktif Leaflet + Fallback Vektor SVG + GPS Real-Time
+      // Peta Interaktif: OpenStreetMap sebagai default
       function initMapWithResilientFallback() {
         const leafletDiv = document.getElementById("acehInteractiveMap");
         const fallbackDiv = document.getElementById("acehFallbackVectorMap");
@@ -4549,20 +5071,16 @@
             acehMap = L.map("acehInteractiveMap", {
               scrollWheelZoom: false,
             }).setView([4.6951, 96.7494], 7);
-            const voyager = L.tileLayer(
-              "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
-              { attribution: "&copy; OpenStreetMap &copy; CARTO", maxZoom: 18 },
-            ).addTo(acehMap);
             const osm = L.tileLayer(
               "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
               { attribution: "&copy; OpenStreetMap", maxZoom: 19 },
-            );
+            ).addTo(acehMap);
             const sat = L.tileLayer(
               "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
               { attribution: "Tiles &copy; Esri", maxZoom: 18 },
             );
             L.control
-              .layers({ "Peta Jalan": voyager, OpenStreetMap: osm, Satelit: sat })
+              .layers({ OpenStreetMap: osm, Satelit: sat })
               .addTo(acehMap);
             L.control.scale({ imperial: false }).addTo(acehMap);
             acehMap.on("click", () => acehMap.scrollWheelZoom.enable());
@@ -4766,20 +5284,20 @@
         return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
       }
 
-      // Autentikasi & Dashboard Admin
+      // Auth & Dashboard Admin
       function openLoginModal() {
-        const m = document.getElementById("loginModal");
-        m.classList.remove("hidden");
-        m.classList.add("flex");
+        const modal = document.getElementById("loginModal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        playBubbleTransition(modal.firstElementChild);
       }
       function closeLoginModal() {
-        const m = document.getElementById("loginModal");
-        m.classList.add("hidden");
-        m.classList.remove("flex");
+        const modal = document.getElementById("loginModal");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
       }
-
       function quickDemoLogin(role) {
-        currentUser =
+        completeLogin(
           role === "admin"
             ? {
                 name: "Admin JakAceh",
@@ -4787,53 +5305,37 @@
                 role: "admin",
               }
             : {
-                name: "Rina Wisatawan",
+                name: "Wisatawan Aceh",
                 email: "wisatawan@jakaceh.id",
                 role: "wisatawan",
-              };
-        try {
-          localStorage.setItem(
-            "jakaceh_auth_user",
-            JSON.stringify(currentUser),
-          );
-        } catch (e) {}
-        updateAuthUI();
-        closeLoginModal();
-        showToast(`Masuk sebagai ${currentUser.name}`);
-        if (role === "admin") openAdminDashboard();
+              },
+        );
       }
-
       function handleLoginSubmit(e) {
         e.preventDefault();
-        const email = document
-          .getElementById("loginEmail")
-          .value.trim()
-          .toLowerCase();
-        const pass = document.getElementById("loginPassword").value.trim();
+        const email = document.getElementById("loginEmail").value.trim();
+        const pass = document.getElementById("loginPassword").value;
         const customName = document
           .getElementById("loginDisplayName")
           .value.trim();
         const isAdmin =
-          (email === "admin@jakaceh.id" && pass === "aceh2026") ||
-          email.includes("admin");
-        currentUser = {
-          name: customName || (isAdmin ? "Admin JakAceh" : email.split("@")[0]),
+          email.toLowerCase() === "admin@jakaceh.id" && pass === "aceh2026";
+        completeLogin({
+          name: customName || (isAdmin ? "Admin JakAceh" : "Wisatawan Aceh"),
           email,
           role: isAdmin ? "admin" : "wisatawan",
-        };
+        });
+      }
+      function completeLogin(userObj) {
+        currentUser = userObj;
         try {
-          localStorage.setItem(
-            "jakaceh_auth_user",
-            JSON.stringify(currentUser),
-          );
+          localStorage.setItem("jakaceh_auth_user", JSON.stringify(userObj));
         } catch (e) {}
         updateAuthUI();
         closeLoginModal();
-        e.target.reset();
-        showToast(`Masuk sebagai ${currentUser.name}`);
-        if (isAdmin) openAdminDashboard();
+        showToast(`Masuk sebagai ${userObj.name}`);
+        if (userObj.role === "admin") openAdminDashboard();
       }
-
       function logoutUser() {
         currentUser = null;
         try {
@@ -4841,159 +5343,270 @@
         } catch (e) {}
         exitAdminViewIfOpen();
         updateAuthUI();
-        showToast("Anda telah keluar");
+        showToast("Berhasil keluar");
       }
-
       function updateAuthUI() {
         const loggedOutBox = document.getElementById("navAuthLoggedOut");
         const loggedInBox = document.getElementById("navAuthLoggedIn");
-        const adminBtn = document.getElementById("navAdminPanelBtn");
+        const adminNavBtn = document.getElementById("navAdminPanelBtn");
         const mobileLoginBtn = document.getElementById("mobileLoginBtn");
         const mobileAdminBtn = document.getElementById("mobileAdminBtn");
         const mobileLogoutBtn = document.getElementById("mobileLogoutBtn");
-
         if (currentUser) {
           loggedOutBox?.classList.add("hidden");
           loggedInBox?.classList.remove("hidden");
           loggedInBox?.classList.add("flex");
-          mobileLoginBtn?.classList.add("hidden");
-          mobileLogoutBtn?.classList.remove("hidden");
-          mobileLogoutBtn?.classList.add("flex");
           document.getElementById("navUserNameDisplay").textContent =
             currentUser.name;
           document.getElementById("navUserRoleBadge").textContent =
             currentUser.role === "admin" ? "Admin" : "Turis";
           if (currentUser.role === "admin") {
-            adminBtn?.classList.remove("hidden");
+            adminNavBtn?.classList.remove("hidden");
             mobileAdminBtn?.classList.remove("hidden");
             mobileAdminBtn?.classList.add("flex");
           } else {
-            adminBtn?.classList.add("hidden");
+            adminNavBtn?.classList.add("hidden");
             mobileAdminBtn?.classList.add("hidden");
+            mobileAdminBtn?.classList.remove("flex");
           }
+          mobileLoginBtn?.classList.add("hidden");
+          mobileLogoutBtn?.classList.remove("hidden");
+          mobileLogoutBtn?.classList.add("flex");
         } else {
           loggedOutBox?.classList.remove("hidden");
           loggedInBox?.classList.add("hidden");
           loggedInBox?.classList.remove("flex");
-          adminBtn?.classList.add("hidden");
           mobileLoginBtn?.classList.remove("hidden");
-          mobileAdminBtn?.classList.add("hidden");
           mobileLogoutBtn?.classList.add("hidden");
+          mobileLogoutBtn?.classList.remove("flex");
+          mobileAdminBtn?.classList.add("hidden");
+          mobileAdminBtn?.classList.remove("flex");
         }
       }
-
-      function toggleAdminDashboard() {
-        if (currentUser?.role === "admin")
-          isAdminDashboardOpen ? exitAdminViewIfOpen() : openAdminDashboard();
-      }
       function openAdminDashboard() {
+        if (!currentUser || currentUser.role !== "admin")
+          return openLoginModal();
         isAdminDashboardOpen = true;
         document.getElementById("publicMainContent").classList.add("hidden");
-        document.getElementById("admin-dashboard").classList.remove("hidden");
+        const adminSec = document.getElementById("admin-dashboard");
+        adminSec.classList.remove("hidden");
+        playBubbleTransition(adminSec);
+        refreshAdminStats();
         switchAdminTab(currentAdminTab);
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
       function exitAdminViewIfOpen() {
         if (!isAdminDashboardOpen) return;
         isAdminDashboardOpen = false;
         document.getElementById("admin-dashboard").classList.add("hidden");
-        document.getElementById("publicMainContent").classList.remove("hidden");
-        if (acehMap) setTimeout(() => acehMap.invalidateSize(), 200);
+        const pubMain = document.getElementById("publicMainContent");
+        pubMain.classList.remove("hidden");
+        playBubbleTransition(pubMain);
+        updateActiveNavByScroll();
+        if (!useVectorFallbackMap && acehMap)
+          setTimeout(() => acehMap.invalidateSize(), 200);
       }
-
-      function switchAdminTab(tabName) {
-        currentAdminTab = tabName;
-        document.querySelectorAll(".adm-tab-btn").forEach((btn) => {
-          btn.className =
-            btn.dataset.admtab === tabName
-              ? "adm-tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-aceh-maroon text-white shadow-sm transition"
-              : "adm-tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-aceh-muted border border-stone-200 hover:bg-stone-100 transition";
-        });
-        renderAdminTabContent();
+      function toggleAdminDashboard() {
+        if (!currentUser || currentUser.role !== "admin")
+          return openLoginModal();
+        if (isAdminDashboardOpen) exitAdminViewIfOpen();
+        else openAdminDashboard();
       }
-
-      function renderAdminTabContent() {
-        const container = document.getElementById("adminTabContentArea");
+      function refreshAdminStats() {
         document.getElementById("admStatDestinations").textContent =
           destinationsData.length;
         document.getElementById("admStatGuides").textContent =
           guidesData.length;
         document.getElementById("admStatBookings").textContent =
           bookingsList.length;
-
+      }
+      function switchAdminTab(tabName) {
+        currentAdminTab = tabName;
+        document.querySelectorAll(".adm-tab-btn").forEach((btn) => {
+          btn.className =
+            btn.dataset.admtab === tabName
+              ? "adm-tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-aceh-maroon text-white shadow-sm transition cursor-pointer"
+              : "adm-tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-aceh-muted border border-stone-200 hover:bg-stone-100 transition cursor-pointer";
+        });
+        renderAdminTabContent();
+      }
+      function renderAdminTabContent() {
+        const area = document.getElementById("adminTabContentArea");
+        if (!area) return;
         if (currentAdminTab === "destinasi") {
-          container.innerHTML = `
-            <div class="mb-8 pb-8 border-b border-stone-200">
-              <h3 class="font-display font-bold text-lg text-aceh-maroon mb-4">+ Tambah Destinasi Baru</h3>
-              <form onsubmit="adminAddDestination(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-                <input type="text" id="admNewDestName" required placeholder="Nama Destinasi" class="px-4 py-2.5 rounded-xl border border-stone-300 text-xs sm:text-sm">
-                <select id="admNewDestKab" class="px-4 py-2.5 rounded-xl border border-stone-300 text-xs sm:text-sm">
-                  <option value="Banda Aceh">Banda Aceh</option><option value="Sabang">Sabang</option><option value="Aceh Besar">Aceh Besar</option>
-                  <option value="Aceh Tengah">Aceh Tengah</option><option value="Aceh Barat">Aceh Barat</option><option value="Gayo Lues">Gayo Lues</option>
-                </select>
-                <select id="admNewDestPillar" class="px-4 py-2.5 rounded-xl border border-stone-300 text-xs sm:text-sm">
-                  <option value="Wisata Alam">Wisata Alam</option><option value="Wisata Religi">Wisata Religi</option>
-                  <option value="Wisata Kuliner">Wisata Kuliner</option><option value="Wisata Sejarah">Wisata Sejarah</option><option value="Wisata Budaya & Adat">Wisata Budaya &amp; Adat</option>
-                </select>
-                <input type="text" id="admNewDestCost" required placeholder="Estimasi Biaya Masuk" class="px-4 py-2.5 rounded-xl border border-stone-300 text-xs sm:text-sm">
-                <input type="number" step="any" id="admNewDestLat" required placeholder="Latitude (5.5536)" class="px-4 py-2.5 rounded-xl border border-stone-300 text-xs sm:text-sm" dir="ltr">
-                <input type="number" step="any" id="admNewDestLng" required placeholder="Longitude (95.3174)" class="px-4 py-2.5 rounded-xl border border-stone-300 text-xs sm:text-sm" dir="ltr">
-                <input type="text" id="admNewDestAccess" required placeholder="Akses Transportasi" class="px-4 py-2.5 rounded-xl border border-stone-300 text-xs sm:text-sm">
-                <button type="submit" class="bg-aceh-maroon hover:bg-aceh-maroonDark text-white font-bold text-xs sm:text-sm py-2.5 px-5 rounded-xl shadow-sm transition border border-aceh-gold/50">+ Simpan Destinasi</button>
-              </form>
-            </div>
-            <div class="overflow-x-auto">
-              <table class="w-full text-left rtl:text-right border-collapse">
-                <thead><tr class="border-b border-stone-200 text-[11px] font-bold uppercase text-aceh-muted"><th class="py-3 px-3">Destinasi</th><th class="py-3 px-3">Kabupaten</th><th class="py-3 px-3">Pilar</th><th class="py-3 px-3">Koordinat</th><th class="py-3 px-3 text-right">Aksi</th></tr></thead>
-                <tbody class="divide-y divide-stone-100 text-xs sm:text-sm">
-                  ${destinationsData.map((d) => `<tr class="hover:bg-aceh-ivory"><td class="py-3.5 px-3 font-bold">${d.name}</td><td class="py-3.5 px-3">${d.kabupaten}</td><td class="py-3.5 px-3"><span class="bg-aceh-maroonSoft text-aceh-maroon text-xs font-bold px-2.5 py-1 rounded-full">${d.pillar}</span></td><td class="py-3.5 px-3 font-mono text-xs">${d.lat.toFixed(4)}, ${d.lng.toFixed(4)}</td><td class="py-3.5 px-3 text-right"><button type="button" onclick="adminDeleteDestination(${d.id})" class="text-red-700 font-bold text-xs">Hapus</button></td></tr>`).join("")}
-                </tbody>
-              </table>
+          area.innerHTML = `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <div class="lg:col-span-5 bg-aceh-ivory p-6 rounded-3xl border border-aceh-gold/30">
+                <h3 class="font-display font-bold text-lg text-aceh-ink mb-4">Tambah Destinasi Baru</h3>
+                <form onsubmit="adminAddDestination(event)" class="space-y-3">
+                  <input type="text" id="admDestName" required placeholder="Nama Destinasi" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm">
+                  <div class="grid grid-cols-2 gap-2">
+                    <select id="admDestKab" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-bold"><option>Banda Aceh</option><option>Sabang</option><option>Aceh Besar</option><option>Aceh Tengah</option><option>Aceh Barat</option><option>Pidie</option><option>Gayo Lues</option><option>Aceh Singkil</option><option>Simeulue</option><option>Lhokseumawe</option></select>
+                    <select id="admDestPillar" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-bold"><option>Wisata Religi</option><option>Wisata Kuliner</option><option>Wisata Alam</option><option>Wisata Sejarah</option><option>Wisata Budaya & Adat</option></select>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <input type="number" step="any" id="admDestLat" value="5.5536" required placeholder="Latitude" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-mono">
+                    <input type="number" step="any" id="admDestLng" value="95.3174" required placeholder="Longitude" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-mono">
+                  </div>
+                  <input type="text" id="admDestCost" value="Gratis / Rp 10.000" required placeholder="Biaya" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm">
+                  <input type="text" id="admDestAccess" required placeholder="Akses" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm">
+                  <textarea id="admDestDesc" rows="2" required placeholder="Deskripsi" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm"></textarea>
+                  <button type="submit" class="w-full bg-aceh-maroon hover:bg-aceh-maroonDark text-white font-bold text-sm py-3 rounded-full transition border border-aceh-gold/40 cursor-pointer">Simpan &amp; Tampilkan di Peta</button>
+                </form>
+              </div>
+              <div class="lg:col-span-7 overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead><tr class="border-b border-stone-200 text-aceh-muted text-xs uppercase"><th class="py-3 px-2">Destinasi</th><th class="py-3 px-2">Wilayah</th><th class="py-3 px-2">Pilar</th><th class="py-3 px-2 text-right">Aksi</th></tr></thead>
+                  <tbody class="divide-y divide-stone-100">${destinationsData.map((d) => `<tr><td class="py-3 px-2 font-bold text-aceh-ink">${d.name}</td><td class="py-3 px-2 text-aceh-muted">${d.kabupaten}</td><td class="py-3 px-2"><span class="text-xs bg-aceh-maroonSoft text-aceh-maroon px-2.5 py-1 rounded-full font-semibold">${d.pillar}</span></td><td class="py-3 px-2 text-right"><button type="button" onclick="adminDeleteDestination(${d.id})" class="text-red-600 hover:underline text-xs font-bold cursor-pointer">Hapus</button></td></tr>`).join("")}</tbody>
+                </table>
+              </div>
             </div>
           `;
         } else if (currentAdminTab === "pemandu") {
-          container.innerHTML = `<div class="overflow-x-auto"><table class="w-full text-left border-collapse"><thead><tr class="border-b text-[11px] font-bold uppercase text-aceh-muted"><th class="py-3 px-3">Nama</th><th class="py-3 px-3">Wilayah</th><th class="py-3 px-3">Bahasa</th><th class="py-3 px-3">Tarif Harian</th></tr></thead><tbody class="divide-y text-xs sm:text-sm">${guidesData.map((g) => `<tr><td class="py-3 px-3 font-bold">${g.name}</td><td class="py-3 px-3">${g.area}</td><td class="py-3 px-3">${g.langs.join(", ")}</td><td class="py-3 px-3 font-bold text-aceh-maroon">${g.rate}</td></tr>`).join("")}</tbody></table></div>`;
+          area.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${guidesData.map((g) => `<div class="p-4 rounded-2xl border border-aceh-gold/30 flex items-center justify-between gap-4"><div><h4 class="font-bold text-aceh-ink">${g.name}</h4><p class="text-xs text-aceh-muted">${g.area} • ${g.rate}/hari</p></div><span class="text-xs bg-aceh-maroonSoft text-aceh-maroon px-3 py-1 rounded-full font-bold">Terverifikasi</span></div>`).join("")}</div>`;
         } else {
-          container.innerHTML = `<div class="overflow-x-auto"><table class="w-full text-left border-collapse"><thead><tr class="border-b text-[11px] font-bold uppercase text-aceh-muted"><th class="py-3 px-3">ID</th><th class="py-3 px-3">Nama Wisatawan</th><th class="py-3 px-3">Pemandu</th><th class="py-3 px-3">Tanggal</th><th class="py-3 px-3">Status</th></tr></thead><tbody class="divide-y text-xs sm:text-sm">${bookingsList.map((b) => `<tr><td class="py-3 px-3 font-mono font-bold">${b.id}</td><td class="py-3 px-3 font-bold">${b.userName}</td><td class="py-3 px-3 text-aceh-maroon font-bold">${b.guideName}</td><td class="py-3 px-3">${b.date} • ${b.pax}</td><td class="py-3 px-3"><span class="bg-amber-50 text-aceh-bronze border border-aceh-gold/40 text-xs font-bold px-2.5 py-1 rounded-full">${b.status}</span></td></tr>`).join("")}</tbody></table></div>`;
+          area.innerHTML = `<div class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs sm:text-sm"><thead><tr class="border-b border-stone-200 text-aceh-muted text-xs uppercase"><th class="py-3 px-2">ID</th><th class="py-3 px-2">Wisatawan</th><th class="py-3 px-2">Pemandu</th><th class="py-3 px-2">Tanggal</th><th class="py-3 px-2">Status</th><th class="py-3 px-2 text-right">Aksi</th></tr></thead><tbody class="divide-y divide-stone-100">${bookingsList.map((b, idx) => `<tr><td class="py-3 px-2 font-mono text-xs">${b.id}</td><td class="py-3 px-2 font-bold">${b.userName}</td><td class="py-3 px-2">${b.guideName}</td><td class="py-3 px-2 text-xs">${b.date}</td><td class="py-3 px-2"><span class="text-xs px-2.5 py-1 rounded-full font-bold ${b.status === "Dikonfirmasi" ? "bg-aceh-maroonSoft text-aceh-maroon" : "bg-amber-100 text-aceh-bronze"}">${b.status}</span></td><td class="py-3 px-2 text-right"><button type="button" onclick="adminToggleBookingStatus(${idx})" class="bg-aceh-maroon text-white text-xs font-bold px-3 py-1 rounded-full cursor-pointer">Ubah Status</button></td></tr>`).join("")}</tbody></table></div>`;
         }
+        playBubbleTransition(area);
       }
-
       function adminAddDestination(e) {
         e.preventDefault();
-        const name = document.getElementById("admNewDestName").value.trim();
-        const kab = document.getElementById("admNewDestKab").value;
-        const pillar = document.getElementById("admNewDestPillar").value;
-        const cost = document.getElementById("admNewDestCost").value.trim();
-        const lat = parseFloat(document.getElementById("admNewDestLat").value);
-        const lng = parseFloat(document.getElementById("admNewDestLng").value);
-        const access = document.getElementById("admNewDestAccess").value.trim();
         destinationsData.unshift({
           id: Date.now(),
-          name,
-          kabupaten: kab,
-          pillar,
-          lat: isNaN(lat) ? 5.55 : lat,
-          lng: isNaN(lng) ? 95.32 : lng,
-          svgX: 250,
-          svgY: 160,
-          cost,
-          access,
-          facilities: ["Area Parkir", "Mushalla", "Pemandu Lokal"],
-          etiquette: "Harap berpakaian sopan dan menghormati adat setempat.",
-          desc: `${name} — ${kab} (${pillar}).`,
+          name: document.getElementById("admDestName").value,
+          kabupaten: document.getElementById("admDestKab").value,
+          pillar: document.getElementById("admDestPillar").value,
+          lat: parseFloat(document.getElementById("admDestLat").value),
+          lng: parseFloat(document.getElementById("admDestLng").value),
+          svgX: 300,
+          svgY: 180,
+          cost: document.getElementById("admDestCost").value,
+          access: document.getElementById("admDestAccess").value,
+          facilities: ["Area Parkir", "Mushalla", "Pusat Informasi"],
+          etiquette:
+            "Berpakaian sopan dan hormati waktu shalat serta kearifan lokal.",
+          desc: document.getElementById("admDestDesc").value,
           image:
             "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80",
         });
+        e.target.reset();
+        refreshAdminStats();
         renderDestinations();
         renderAdminTabContent();
-        showToast(`${name} ditambahkan`);
+        showToast("Destinasi baru ditambahkan ke katalog & peta");
       }
-
       function adminDeleteDestination(id) {
         destinationsData = destinationsData.filter((d) => d.id !== id);
+        refreshAdminStats();
         renderDestinations();
         renderAdminTabContent();
         showToast("Destinasi dihapus");
       }
+      function adminToggleBookingStatus(idx) {
+        if (!bookingsList[idx]) return;
+        bookingsList[idx].status =
+          bookingsList[idx].status === "Dikonfirmasi"
+            ? "Menunggu Konfirmasi"
+            : "Dikonfirmasi";
+        renderAdminTabContent();
+        showToast("Status pesanan diperbarui");
+      }
+
+      // Splash & Hero Entrance
+      (function () {
+        const phrases = [
+          "Saleum Teuka di Aceh",
+          "Kenali Aceh, Baru Jelajahi",
+          "Jejak Sejarah, Adab & Alam",
+        ];
+        const prefersReduced =
+          window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let dismissed = false;
+
+        function revealHeroStagger() {
+          const targets = Array.from(
+            document.querySelectorAll(
+              "#beranda .hero-stagger-item, #beranda .hero-bubble-pop",
+            ),
+          );
+          if (prefersReduced) {
+            targets.forEach((el) => el.classList.add("hero-item-in"));
+            return;
+          }
+          targets.forEach((el, idx) => {
+            setTimeout(() => el.classList.add("hero-item-in"), 80 + idx * 105);
+          });
+        }
+
+        function dismissSplash(immediate) {
+          if (dismissed) return;
+          dismissed = true;
+          const splash = document.getElementById("jakSplashScreen");
+          if (!splash) {
+            revealHeroStagger();
+            return;
+          }
+          if (immediate || prefersReduced) {
+            splash.remove();
+            revealHeroStagger();
+            return;
+          }
+          splash.classList.add("splash-hide");
+          setTimeout(revealHeroStagger, 140);
+          setTimeout(() => {
+            if (splash.parentNode) splash.remove();
+          }, 920);
+        }
+
+        window.dismissSplashScreen = function (skip) {
+          dismissSplash(Boolean(skip));
+        };
+
+        if (prefersReduced) {
+          dismissSplash(true);
+          return;
+        }
+
+        const splash = document.getElementById("jakSplashScreen");
+        const logoWrap = document.getElementById("splashLogoWrap");
+        const textEl = document.getElementById("splashMorphText");
+        const barEl = document.getElementById("splashProgressBar");
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            if (splash) splash.classList.add("splash-settled");
+            if (logoWrap) logoWrap.classList.add("is-visible");
+            if (textEl) textEl.classList.add("is-visible");
+            if (barEl) barEl.style.width = "100%";
+          });
+        });
+
+        let phraseIdx = 0;
+        const cycleTimer = setInterval(() => {
+          if (dismissed || !textEl) return;
+          phraseIdx += 1;
+          if (phraseIdx >= phrases.length) {
+            clearInterval(cycleTimer);
+            return;
+          }
+          textEl.classList.remove("is-visible");
+          textEl.classList.add("is-leaving");
+          setTimeout(() => {
+            if (dismissed || !textEl) return;
+            textEl.textContent = phrases[phraseIdx];
+            textEl.classList.remove("is-leaving");
+            void textEl.offsetWidth;
+            textEl.classList.add("is-visible");
+          }, 340);
+        }, 560);
+
+        setTimeout(() => {
+          clearInterval(cycleTimer);
+          dismissSplash(false);
+        }, 1750);
+        setTimeout(() => dismissSplash(true), 3200);
+      })();
     </script>
   </body>
 </html>
