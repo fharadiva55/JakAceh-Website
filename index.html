@@ -5598,14 +5598,14 @@
             textEl.classList.remove("is-leaving");
             void textEl.offsetWidth;
             textEl.classList.add("is-visible");
-          }, 500);
-        }, 1500);
+          }, 600);
+        }, 10000);
 
         setTimeout(() => {
           clearInterval(cycleTimer);
           dismissSplash(false);
-        }, 3400);
-        setTimeout(() => dismissSplash(true), 2800);
+        }, 15000);
+        setTimeout(() => dismissSplash(true), 1500);
       })();
     </script>
   </body>
